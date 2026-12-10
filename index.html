@@ -95,27 +95,24 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 /* work: cards in the style of a pinned sheet */
 .wrap{max-width:1240px;margin:0 auto}
 .mh{font:700 clamp(20px,2.2vw,28px)/1 var(--mono);letter-spacing:-.02em;margin:0 0 22px}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.pc{grid-column:span 2;display:flex;flex-direction:column;min-width:0;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .2s,opacity .7s}
-.pgrid .pc{grid-column:auto}.pc.lg{grid-column:span 3}
-.pc .top{display:flex;justify-content:space-between;align-items:center;font:11px var(--mono);color:var(--mute)}
+.cards{width:100%}
+.prow{display:flex;gap:14px;align-items:stretch}.prow+.prow{margin-top:14px}
+.pc{flex:var(--ar) 1 var(--pb,30px);min-width:0;display:flex;flex-direction:column;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .2s}
+.pc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:11px var(--mono);color:var(--mute)}
 .pc .arr{font-size:14px;color:var(--fg);transition:transform .25s,color .2s}
-.pc .im{display:flex;align-items:center;justify-content:center;aspect-ratio:1.545;margin:12px 0 14px;min-height:0}
-.pc .im img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px}
+.pc .im{display:flex;align-items:flex-start;gap:4px;margin:12px 0 14px}
+.pc .im img{flex:var(--a) 1 0;min-width:0;width:100%;height:auto;border-radius:3px;background:var(--bg2)}
 .pc .bot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto}
-.pc .t{font:500 clamp(16px,1.5vw,21px)/1.15 var(--mono);letter-spacing:-.03em}.pc.lg .t{font-size:clamp(18px,1.9vw,26px)}
-.pc .y{font:11px var(--mono);color:var(--mute)}
+.pc .t{min-width:0;font:500 clamp(15px,1.4vw,20px)/1.15 var(--mono);letter-spacing:-.03em}
+#bento .pc .t{font-size:clamp(17px,1.8vw,25px)}
+.pc .y{flex:none;font:11px var(--mono);color:var(--mute)}
 .pc:hover,.pc:focus-visible{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 44px rgba(0,0,0,.12);border-color:var(--mute)}
 .pc:hover .arr{color:var(--acc);transform:translate(2px,-2px)}
-.pc.sm .t{font-size:14px}.pc.sm .y{display:none}.pc.sm .top{display:none}.pc.sm .im{margin-top:0}
-.pc.sm .bot::after{content:"↗";font:14px var(--mono)}
 #all{border-bottom:1px solid var(--line);padding:0 var(--pad) clamp(56px,9vw,120px)}
 .allt{min-height:62vh;display:flex;align-items:center;justify-content:center}
 .allt h2{font:700 clamp(34px,7.4vw,112px)/1 var(--mono);letter-spacing:-.04em;margin:0;white-space:nowrap}
 .allt .cur{display:inline-block;width:.55em;height:.12em;margin-left:.08em;background:var(--acc);animation:bl 1s steps(1) infinite}
-@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.pc,.pc.lg{grid-column:span 1}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.allt{min-height:38vh}}
-@media (max-width:560px){.bento,.pgrid{grid-template-columns:1fr}}
+@media (max-width:900px){.allt{min-height:38vh}}
 
 /* network */
 #netfig{position:relative;height:min(68vh,600px);min-height:420px;border:1px solid var(--line);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
@@ -173,7 +170,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 #case{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 #case.on{transform:none;visibility:visible}
 .cbar{position:sticky;top:0;z-index:2;padding:14px var(--pad);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.cbar .back{display:block;max-width:1180px;margin:0 auto;width:100%;text-align:left;font:500 12px var(--mono);color:var(--mute)}.cbar .back:hover{color:var(--acc)}
+.cbar .cbi{max-width:1180px;margin:0 auto}.cbar .back{font:500 12px var(--mono);color:var(--mute);padding:4px 0}.cbar .back:hover{color:var(--acc)}
 .cw{max-width:calc(1180px + 2*var(--pad));margin:0 auto;padding:clamp(16px,3vw,36px) var(--pad) 40px}
 .crow{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute)}
 .cw h2{font:700 clamp(40px,8vw,104px)/.98 var(--mono);letter-spacing:-.06em;margin:14px 0 0;overflow-wrap:anywhere}.cw h2 i{font-style:normal;color:var(--acc)}
@@ -263,7 +260,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 </section>
 
 <section class="s" id="work" aria-labelledby="h-work">
- <div class="wrap"><h2 class="mh" id="h-work">Featured</h2><div class="bento" id="bento"></div></div>
+ <div class="wrap"><h2 class="mh" id="h-work">Featured</h2><div class="cards rv" id="bento"></div></div>
 </section>
 
 <section class="s" id="map" aria-labelledby="h-map">
@@ -274,7 +271,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 
 <section id="all" aria-labelledby="h-all">
  <div class="allt"><h2 id="h-all" aria-label="All projects"><span id="allty"></span><i class="cur"></i></h2></div>
- <div class="wrap"><div class="pgrid" id="pgrid"></div></div>
+ <div class="wrap"><div class="cards rv" id="pgrid"></div></div>
 </section>
 
 <section class="s" id="art" aria-labelledby="h-art">
@@ -301,7 +298,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 <footer class="foot"><span>© 2026 Renee Fang</span><span>Toronto, ON</span></footer>
 
 <div id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle" aria-hidden="true">
- <div class="cbar"><button class="back" id="cclose" aria-label="Back to all work">← All work</button></div>
+ <div class="cbar"><div class="cbi"><button class="back" id="cclose" aria-label="Back to all work">← All work</button></div></div>
  <div id="cin"></div>
 </div>
 
@@ -317,6 +314,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 const GAL={"bloom":[["bloom-01.jpg",1600,529],["bloom-02.jpg",978,273],["bloom-03.jpg",1600,336],["bloom-04.jpg",1600,351],["bloom-05.jpg",1152,701],["bloom-06.jpg",1114,678],["bloom-07.jpg",1152,701],["bloom-08.jpg",517,465],["bloom-09.jpg",518,458],["bloom-10.jpg",518,471],["bloom-11.jpg",468,373],["bloom-12.jpg",468,373],["bloom-13.jpg",500,362],["bloom-14.jpg",503,389],["bloom-15.jpg",1600,791],["bloom-16.jpg",777,1600],["bloom-17.jpg",1496,1190],["bloom-18.jpg",733,287],["bloom-19.jpg",1600,968],["bloom-20.jpg",1600,705],["bloom-21.jpg",981,523],["bloom-22.jpg",455,279],["bloom-23.jpg",712,756],["bloom-24.jpg",505,595],["bloom-25.jpg",1014,386],["bloom-26.jpg",787,1600],["bloom-27.jpg",931,595],["bloom-28.jpg",636,338],["bloom-29.jpg",645,395],["bloom-30.jpg",896,651],["bloom-31.jpg",1524,778],["bloom-32.jpg",428,571],["bloom-33.jpg",428,571],["bloom-34.jpg",428,571],["bloom-35.jpg",428,571],["bloom-36.jpg",910,1600],["bloom-37.jpg",1600,1377],["bloom-38.jpg",703,416],["bloom-39.jpg",863,555],["bloom-40.jpg",836,531],["bloom-41.jpg",1600,332]],"anemo":[["anemo-01.jpg",1600,530],["anemo-02.jpg",1001,267],["anemo-03.jpg",1125,688],["anemo-04.jpg",1097,689],["anemo-05.jpg",1600,620],["anemo-06.jpg",502,916],["anemo-07.jpg",182,310],["anemo-08.jpg",182,333],["anemo-09.jpg",213,336],["anemo-10.jpg",363,99],["anemo-11.jpg",980,1600],["anemo-12.jpg",1600,1111],["anemo-13.jpg",1600,1021],["anemo-14.jpg",1600,1475],["anemo-15.jpg",1600,256],["anemo-16.jpg",1600,247],["anemo-17.jpg",1235,1600]],"terra":[["terra-01.jpg",1600,529],["terra-02.jpg",874,485],["terra-03.jpg",1167,670],["terra-04.jpg",933,537],["terra-05.jpg",937,570],["terra-06.jpg",1269,561],["terra-07.jpg",1260,537],["terra-08.jpg",1600,1072],["terra-09.jpg",726,388],["terra-10.jpg",899,1172],["terra-11.jpg",778,941],["terra-12.jpg",1600,1170],["terra-13.jpg",481,919],["terra-14.jpg",1508,919],["terra-15.jpg",1600,348],["terra-16.jpg",1600,348],["terra-17.jpg",1158,1042],["terra-18.jpg",648,446],["terra-19.jpg",1600,478],["terra-20.jpg",1241,1600],["terra-21.jpg",1600,498],["terra-22.jpg",1600,479],["terra-23.jpg",1600,542],["terra-24.jpg",1600,878],["terra-25.jpg",932,826],["terra-26.jpg",1133,826],["terra-27.jpg",1043,826],["terra-28.jpg",1278,812],["terra-29.jpg",1492,1117],["terra-30.jpg",1600,1379],["terra-31.jpg",1600,882],["terra-32.jpg",1377,1232],["terra-33.jpg",1142,836],["terra-34.jpg",1557,1206],["terra-35.jpg",1496,1120]],"chinook":[["chinook-01.jpg",1600,529],["chinook-02.jpg",1600,792],["chinook-03.jpg",1600,521],["chinook-04.jpg",1600,1154],["chinook-05.jpg",936,1600],["chinook-06.jpg",936,1600],["chinook-07.jpg",1600,1046],["chinook-08.jpg",855,1033],["chinook-09.jpg",855,1033],["chinook-10.jpg",855,1033],["chinook-11.jpg",855,1033],["chinook-12.jpg",1600,1038],["chinook-13.jpg",854,587],["chinook-14.jpg",753,243],["chinook-15.jpg",753,392],["chinook-16.jpg",1600,1381],["chinook-17.jpg",1600,1141]],"cover":[["cover-01.jpg",1600,1019],["cover-02.jpg",1600,1019],["cover-03.jpg",1600,1403],["cover-04.jpg",1600,900],["cover-05.jpg",1600,900],["cover-06.jpg",1600,900],["cover-07.jpg",1600,900]],"wm":[["wm-01.jpg",1600,517],["wm-02.jpg",1600,517],["wm-03.jpg",1600,1026],["wm-04.jpg",1600,697],["wm-05.jpg",1600,698]],"kpmb":[["kpmb-01.jpg",848,1600],["kpmb-02.jpg",1550,1439],["kpmb-03.jpg",1143,1600]],"sketch":[["sketch-06.jpg",1400,933],["sketch-01.jpg",1400,933],["sketch-11.jpg",1400,933],["sketch-31.jpg",1400,933],["sketch-21.jpg",1400,933],["sketch-16.jpg",1400,933],["sketch-26.jpg",1400,933],["sketch-09.jpg",1400,933],["sketch-04.jpg",1400,933],["sketch-14.jpg",1400,933],["sketch-34.jpg",1400,933],["sketch-24.jpg",1400,933],["sketch-19.jpg",1400,933],["sketch-29.jpg",1400,933],["sketch-07.jpg",1400,933],["sketch-02.jpg",1400,933],["sketch-12.jpg",1400,933],["sketch-32.jpg",1400,933],["sketch-22.jpg",1400,933],["sketch-17.jpg",1400,933],["sketch-27.jpg",1400,933],["sketch-10.jpg",1400,933],["sketch-05.jpg",1400,933],["sketch-15.jpg",1400,933],["sketch-35.jpg",1400,933],["sketch-25.jpg",1400,933],["sketch-20.jpg",1400,933],["sketch-30.jpg",1400,933],["sketch-08.jpg",1400,933],["sketch-03.jpg",1400,933],["sketch-13.jpg",1400,933],["sketch-33.jpg",1400,933],["sketch-23.jpg",1400,933],["sketch-18.jpg",1400,933],["sketch-28.jpg",1400,933]],"quiet":[["quiet-01.jpg",933,1400],["quiet-02.jpg",936,1400],["quiet-03.jpg",919,1400]],"organic":[["organic-01.jpg",1090,1400],["organic-02.jpg",1051,1400],["organic-03.jpg",1363,1400]],"archst":[["archst-01.jpg",1091,1220],["archst-02.jpg",992,1400],["archst-03.jpg",1400,1033]],"preston":[["preston-01.jpg",1600,1384],["preston-02.jpg",1028,547],["preston-03.jpg",1024,537],["preston-04.jpg",1600,974],["preston-05.jpg",710,598],["preston-06.jpg",711,595],["preston-07.jpg",711,595],["preston-08.jpg",1024,1062],["preston-09.jpg",1600,680],["preston-10.jpg",420,486],["preston-11.jpg",397,486],["preston-12.jpg",594,486],["preston-13.jpg",652,486],["preston-14.jpg",1600,728],["preston-15.jpg",692,1038],["preston-16.jpg",692,1038],["preston-17.jpg",692,1038],["preston-18.jpg",854,587],["preston-19.jpg",854,587],["preston-20.jpg",854,587]],"invalides":[["invalides-01.jpg",1600,1383],["invalides-02.jpg",1204,1600],["invalides-03.jpg",1197,1600]],"seams":[["seams-01.jpg",854,587],["seams-02.jpg",854,587],["seams-03.jpg",537,580],["seams-04.jpg",412,284],["seams-05.jpg",537,584],["seams-06.jpg",803,284],["seams-07.jpg",779,851],["seams-08.jpg",362,437],["seams-09.jpg",702,922],["seams-10.jpg",850,470],["seams-11.jpg",751,240]]};
 const SPR={"bloom":[["bloom-01.jpg",2400,1553],["bloom-02.jpg",2400,1553],["bloom-03.jpg",2400,1553],["bloom-04.jpg",2400,1553],["bloom-05.jpg",2400,1553]],"anemo":[["anemo-01.jpg",2400,1553],["anemo-02.jpg",2400,1553],["anemo-03.jpg",2400,1553],["anemo-04.jpg",2400,1553],["anemo-05.jpg",2400,1553]],"terra":[["terra-01.jpg",2400,1553],["terra-02.jpg",2400,1553],["terra-03.jpg",2400,1553],["terra-04.jpg",2400,1553],["terra-05.jpg",2400,1553]],"chinook":[["chinook-01.jpg",2400,1553],["chinook-02.jpg",2400,1553],["chinook-03.jpg",2400,1553],["chinook-04.jpg",2400,1553]],"cover":[["cover-01.jpg",2400,1553]],"wm":[["wm-01.jpg",2400,1553]],"kpmb":[["kpmb-01.jpg",2400,1553]],"preston":[["preston-01.jpg",2400,1553],["preston-02.jpg",2400,1553],["preston-03.jpg",2400,1553],["preston-04.jpg",2400,1553]],"invalides":[["invalides-01.jpg",2400,1553],["invalides-02.jpg",2400,1553]],"seams":[["seams-01.jpg",2400,1553],["seams-02.jpg",2400,1553],["seams-03.jpg",2400,1553],["seams-04.jpg",2400,1553]]};
 const HI=new Set(["sketch-06.jpg","sketch-01.jpg","sketch-11.jpg","sketch-31.jpg","sketch-21.jpg","sketch-16.jpg","sketch-26.jpg","sketch-09.jpg","sketch-04.jpg","sketch-14.jpg","sketch-34.jpg","sketch-24.jpg","sketch-19.jpg","sketch-29.jpg","sketch-07.jpg","sketch-02.jpg","sketch-12.jpg","sketch-32.jpg","sketch-22.jpg","sketch-17.jpg","sketch-27.jpg","sketch-10.jpg","sketch-05.jpg","sketch-15.jpg","sketch-35.jpg","sketch-25.jpg","sketch-20.jpg","sketch-30.jpg","sketch-08.jpg","sketch-03.jpg","sketch-13.jpg","sketch-33.jpg","sketch-23.jpg","sketch-18.jpg","sketch-28.jpg","quiet-01.jpg","quiet-02.jpg","quiet-03.jpg","organic-01.jpg","organic-02.jpg","organic-03.jpg","archst-02.jpg","archst-03.jpg"]);
+const COV={"bloom":[["bloom.jpg",2000,1278,900]],"anemo":[["anemo.jpg",2000,662,900]],"chinook":[["chinook.jpg",2000,1453,900]],"seams":[["seams.jpg",2000,1543,900]],"terra":[["terra.jpg",2000,1494,900]],"preston":[["preston.jpg",2000,1125,900]],"cover":[["cover.jpg",2000,1125,900]],"wm":[["wm.jpg",2000,1460,900]],"kpmb":[["kpmb-1.jpg",636,1200,297],["kpmb-2.jpg",1293,1200,603],["kpmb-3.jpg",857,1200,400]],"invalides":[["invalides.jpg",2000,2650,900]],"sketch":[["sketch.jpg",2000,1333,900]],"quiet":[["quiet-1.jpg",800,1200,373],["quiet-2.jpg",802,1200,374],["quiet-3.jpg",788,1200,368]],"organic":[["organic-1.jpg",934,1200,436],["organic-2.jpg",901,1200,420],["organic-3.jpg",1168,1200,545]],"archst":[["archst-1.jpg",1073,1200,501],["archst-2.jpg",850,1200,397],["archst-3.jpg",1626,1200,759]]};
 const PJ=[
  {k:"bloom",t:"BLOOMfontein",cat:"Research",yr:2023,cover:1,
   one:"Maple veneer shingles that curl open with humidity and close as it dries, with no power, for an orchid research greenhouse.",
@@ -472,12 +470,23 @@ new ResizeObserver(()=>GALS.forEach(g=>{if(g.el.isConnected)layout(g)})).observe
 const capsOf=p=>p.imgs.map((x,i)=>[x[0],x[1],x[2],(p.caps&&p.caps[i+1])||'']);
 
 /* ---------- work: featured bento + all projects ---------- */
+/* each card shows one hero render, or a whole art series side by side.
+   Rows are justified: every card in a row gets the same image height, so covers fill their cards with no cropping and no empty space. */
 const cov=p=>p.imgs[(p.cover||1)-1];
-const cimg=p=>{const s=SPR[p.k];if(s)return['img/s/t/'+s[0][0],s[0][1],s[0][2]];const c=cov(p);return[SRC(c[0]),c[1],c[2]]};
-const pcard=(p,cls='rv')=>{const c=cimg(p);return `<button class="pc ${cls}" data-p="${p.i}" aria-label="Open ${esc(p.t)}"><span class="top"><span>${esc(p.cat)}</span><span class="arr">↗</span></span><span class="im"><img src="${c[0]}" width="${c[1]}" height="${c[2]}" alt="" loading="lazy" decoding="async"></span><span class="bot"><span class="t">${esc(p.t)}</span><span class="y">${p.yr}</span></span></button>`};
+const COVS=p=>COV[p.k]||[];
+const arOf=p=>COVS(p).reduce((a,c)=>a+c[1]/c[2],0)||1.5;
+const pcard=p=>{const cs=COVS(p),n=cs.length,sz=n>1?'(max-width:600px) 34vw, 16vw':'(max-width:600px) 100vw, 46vw';
+ return `<button class="pc" data-p="${p.i}" style="--ar:${(arOf(p)*100).toFixed(2)};--pb:${30+(n-1)*4}px" aria-label="Open ${esc(p.t)}"><span class="top"><span>${esc(p.cat)}</span><span class="arr">↗</span></span><span class="im">${cs.map(c=>`<img src="img/c/s/${c[0]}" srcset="img/c/s/${c[0]} ${c[3]}w, img/c/${c[0]} ${c[1]}w" sizes="${sz}" width="${c[1]}" height="${c[2]}" style="--a:${(c[1]/c[2]*100).toFixed(2)}" alt="" loading="lazy" decoding="async">`).join('')}</span><span class="bot"><span class="t">${esc(p.t)}</span><span class="y">${p.yr}</span></span></button>`};
+const LAYS=[];
+const rowsFor=(list,W,fixed)=>{if(W<600)return list.map((_,i)=>[i]);if(fixed&&W>=900)return fixed;
+ const ar=list.map(arOf),H=W<1000?220:270,k=Math.max(1,Math.min(list.length,Math.round(ar.reduce((a,b)=>a+b,0)*H/W)));return partition(ar,k)};
+function layCards(L){const W=L.el.clientWidth;if(!W||W===L.w)return;L.w=W;
+ L.el.innerHTML=rowsFor(L.list,W,L.fixed).map(r=>`<div class="prow">${r.map(i=>pcard(L.list[i])).join('')}</div>`).join('')}
+function cardLay(el,list,fixed){for(let i=LAYS.length-1;i>=0;i--)if(!LAYS[i].el.isConnected)LAYS.splice(i,1);const L={el,list,fixed,w:0};LAYS.push(L);layCards(L)}
+new ResizeObserver(()=>LAYS.forEach(layCards)).observe(document.body);
 const FEAT=['bloom','anemo','chinook','terra','preston'].map(k=>PJ.find(p=>p.k===k));
-$('#bento').innerHTML=FEAT.map((p,i)=>pcard(p,i<2?'rv lg':'rv')).join('');
-$('#pgrid').innerHTML=PJ.map(p=>pcard(p)).join('');
+cardLay($('#bento'),FEAT,[[0,1],[2,3,4]]);
+cardLay($('#pgrid'),PJ);
 (()=>{const T='ALL PROJECTS:',el=$('#allty');if(still){el.textContent=T;return}
  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let n=0;const st=()=>{el.textContent=T.slice(0,++n);if(n<T.length)setTimeout(st,70)};st()},{threshold:.6}).observe($('.allt'))})();
 
@@ -513,11 +522,12 @@ function openCase(i,push=true){const p=PJ[i];if(!p)return;if(cur<0)lastFocus=doc
   ${p.stats?`<div class="cstats">${p.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}
   <div class="cbody"><div>${p.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div><div>${p.li?`<ul>${p.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>
   <h3 class="xm">Explore more</h3>
-  <div class="pgrid">${more.map(q=>pcard(q,'sm')).join('')}</div>
+  <div class="cards" id="xmore"></div>
   <div class="cfoot"><a href="mailto:reneefang84@outlook.com">Email</a><span>© 2026</span></div></div>`;
  cs.classList.add('on');cs.setAttribute('aria-hidden','false');cs.scrollTop=0;document.body.style.overflow='hidden';
  GALS.forEach((g,ix)=>{if(g.case)GALS[ix]={el:document.createElement('div'),items:[],w:1}});
  stepV=null;
+ cardLay($('#xmore'),more,[[0,1,2]]);
  if(S){let vi=0;const im=$('#vimg'),G={items:S,ctx:p.t,spr:1};
   const show=j=>{vi=(j+S.length)%S.length;im.style.opacity=.3;im.onload=()=>im.style.opacity=1;im.src='img/s/'+S[vi][0];
    $$('#vts button').forEach((x,n)=>x.classList.toggle('on',n===vi));if(S[vi+1])new Image().src='img/s/'+S[vi+1][0]};
@@ -526,7 +536,7 @@ function openCase(i,push=true){const p=PJ[i];if(!p)return;if(cur<0)lastFocus=doc
   if(S.length>1){$('#vprev').onclick=()=>show(vi-1);$('#vnext').onclick=()=>show(vi+1);$('#vts').onclick=e=>{const t=e.target.closest('[data-j]');if(t)show(+t.dataset.j)}}
  }else{const g=jgal($('#cgal'),capsOf(p),p.t);g.case=1;requestAnimationFrame(()=>layout(g))}
  if(push)history.replaceState(null,'','#/'+p.k);
- $('#cclose').focus({preventScroll:true})}
+ $('#cclose').focus({preventScroll:true,focusVisible:false})}
 function closeCase(){if(cur<0)return;cur=-1;stepV=null;cs.classList.remove('on');cs.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);if(lastFocus)lastFocus.focus({preventScroll:true})}
 $('#cclose').onclick=closeCase;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(!t)return;e.preventDefault();openCase(+t.dataset.p)});
