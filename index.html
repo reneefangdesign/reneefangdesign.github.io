@@ -92,32 +92,30 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-left:8px}
 .seg button{padding:6px 10px;font:500 11px var(--mono);color:var(--mute)}.seg button.on{background:var(--bg2);color:var(--fg)}
 
-/* masonry grid of projects: whole images, never cropped */
-#grid{columns:3 340px;column-gap:var(--gap)}
-.card{display:block;width:100%;break-inside:avoid;margin:0 0 var(--gap);position:relative;text-align:left;background:var(--bg2);overflow:hidden}
-.card img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
-.card .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0) 55%);color:#fff;opacity:0;transition:opacity .3s}
-.card .ov .t{font:500 22px/1.1 var(--sans);letter-spacing:-.02em}
-.card .ov p{margin:6px 0 0;font-size:13px;line-height:1.4;max-width:46ch;opacity:.9}
-.card .ov .row{padding-left:34px;display:flex;justify-content:space-between;font:11px var(--mono);text-transform:uppercase}
-.card .lab{position:absolute;left:8px;top:8px;font:500 11px var(--mono);background:var(--bg);color:var(--fg);padding:3px 6px;border-radius:3px}
-.card::before,.card::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid var(--acc);z-index:2;opacity:0;transition:all .3s}
-.card::before{left:6px;top:6px;border-right:0;border-bottom:0}.card::after{right:6px;bottom:6px;border-left:0;border-top:0}
-.card:hover .ov,.card:focus-visible .ov{opacity:1}.card:hover img{transform:scale(1.025)}
-.card:hover::before,.card:hover::after{opacity:1}.card:hover::before{left:10px;top:10px}.card:hover::after{right:10px;bottom:10px}
-.card.hide,.lrow.hide{display:none}
-@media (hover:none){.card .ov{opacity:1;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0) 45%)}.card .ov p{display:none}}
-
-/* list view */
-#list{display:none;border-top:1px solid var(--fg)}
-.lrow{display:grid;grid-template-columns:44px 1.4fr 1fr 70px;gap:12px;align-items:baseline;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;transition:padding .25s,color .2s}
-.lrow .n,.lrow .c,.lrow .y{font:12px var(--mono);color:var(--mute)}.lrow .y{text-align:right}
-.lrow .t{font:500 clamp(18px,2.2vw,26px)/1.1 var(--sans);letter-spacing:-.02em}
-.lrow:hover{padding-left:12px;color:var(--acc)}.lrow:hover .n{color:var(--acc)}
-.view-list #grid{display:none}.view-list #list{display:block}
-#peek{position:fixed;z-index:30;width:300px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .2s,transform .2s;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-@media (max-width:700px){.lrow{grid-template-columns:30px 1fr 54px}.lrow .c{display:none}#peek{display:none}}
+/* work: cards in the style of a pinned sheet */
+.wrap{max-width:1240px;margin:0 auto}
+.mh{font:700 clamp(20px,2.2vw,28px)/1 var(--mono);letter-spacing:-.02em;margin:0 0 22px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{grid-column:span 2;display:flex;flex-direction:column;min-width:0;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .2s,opacity .7s}
+.pgrid .pc{grid-column:auto}.pc.lg{grid-column:span 3}
+.pc .top{display:flex;justify-content:space-between;align-items:center;font:11px var(--mono);color:var(--mute)}
+.pc .arr{font-size:14px;color:var(--fg);transition:transform .25s,color .2s}
+.pc .im{display:flex;align-items:center;justify-content:center;aspect-ratio:1.545;margin:12px 0 14px;min-height:0}
+.pc .im img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px}
+.pc .bot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto}
+.pc .t{font:500 clamp(16px,1.5vw,21px)/1.15 var(--mono);letter-spacing:-.03em}.pc.lg .t{font-size:clamp(18px,1.9vw,26px)}
+.pc .y{font:11px var(--mono);color:var(--mute)}
+.pc:hover,.pc:focus-visible{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 44px rgba(0,0,0,.12);border-color:var(--mute)}
+.pc:hover .arr{color:var(--acc);transform:translate(2px,-2px)}
+.pc.sm .t{font-size:14px}.pc.sm .y{display:none}.pc.sm .top{display:none}.pc.sm .im{margin-top:0}
+.pc.sm .bot::after{content:"↗";font:14px var(--mono)}
+#all{border-bottom:1px solid var(--line);padding:0 var(--pad) clamp(56px,9vw,120px)}
+.allt{min-height:62vh;display:flex;align-items:center;justify-content:center}
+.allt h2{font:700 clamp(34px,7.4vw,112px)/1 var(--mono);letter-spacing:-.04em;margin:0;white-space:nowrap}
+.allt .cur{display:inline-block;width:.55em;height:.12em;margin-left:.08em;background:var(--acc);animation:bl 1s steps(1) infinite}
+@media (max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.pc,.pc.lg{grid-column:span 1}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.allt{min-height:38vh}}
+@media (max-width:560px){.bento,.pgrid{grid-template-columns:1fr}}
 
 /* network */
 #netfig{position:relative;height:min(68vh,600px);min-height:420px;border:1px solid var(--line);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
@@ -131,7 +129,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 .axis .yrs{position:relative;height:14px}.axis .yrs span{position:absolute;transform:translateX(-50%)}
 .job{display:grid;grid-template-columns:minmax(200px,1.1fr) 2fr;gap:20px;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
 .job .o{font:500 17px/1.2 var(--sans)}.job .r{font-size:13px;color:var(--mute)}
-.job .track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/8))}
+.job .track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/9.5))}
 .job .track i{position:absolute;top:5px;height:12px;background:var(--fg);border-radius:2px;min-width:6px;transition:background .2s}
 .job.edu .track i{background:transparent;border:1.5px solid var(--fg)}
 .job:hover .track i,.job[aria-expanded=true] .track i{background:var(--acc)}
@@ -174,27 +172,33 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 /* case view */
 #case{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 #case.on{transform:none;visibility:visible}
-.cbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:10px var(--pad);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.cbar .k{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cbar .pg{height:2px;position:absolute;left:0;bottom:-1px;background:var(--acc);width:0}
-.chead{padding:clamp(28px,5vw,64px) var(--pad) 28px;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px)}
-.chead h2{font-size:clamp(40px,7vw,100px);letter-spacing:-.05em;line-height:.92}
-.chead .sub{font:500 13px var(--mono);text-transform:uppercase;color:var(--acc);margin:16px 0 0}
-.chead .one{font-size:clamp(17px,1.6vw,21px);line-height:1.45;margin:20px 0 0;max-width:42ch}
-.meta{margin:0;display:grid;grid-template-columns:110px 1fr;font-size:14px;border-top:1px solid var(--fg);align-self:start}
-.meta dt,.meta dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}.meta dt{font:11px/1.9 var(--mono);text-transform:uppercase;color:var(--mute)}
-.cstats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 var(--pad)}
-.cstats div{flex:1;min-width:150px;padding:16px 0;border-right:1px solid var(--line);padding-left:16px}.cstats div:first-child{padding-left:0}.cstats div:last-child{border-right:0}
-.cstats b{display:block;font:500 clamp(26px,3.4vw,40px)/1 var(--mono);letter-spacing:-.04em;color:var(--acc)}.cstats span{font:11px var(--mono);text-transform:uppercase;color:var(--mute)}
-.cbody{padding:28px var(--pad) 36px;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px)}
+.cbar{position:sticky;top:0;z-index:2;padding:14px var(--pad);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.cbar .back{display:block;max-width:1180px;margin:0 auto;width:100%;text-align:left;font:500 12px var(--mono);color:var(--mute)}.cbar .back:hover{color:var(--acc)}
+.cw{max-width:calc(1180px + 2*var(--pad));margin:0 auto;padding:clamp(16px,3vw,36px) var(--pad) 40px}
+.crow{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute)}
+.cw h2{font:700 clamp(40px,8vw,104px)/.98 var(--mono);letter-spacing:-.06em;margin:14px 0 0;overflow-wrap:anywhere}.cw h2 i{font-style:normal;color:var(--acc)}
+.cw .one{font:500 clamp(16px,1.9vw,23px)/1.4 var(--mono);letter-spacing:-.02em;max-width:34em;margin:26px 0 0}
+.cmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px 28px;margin:36px 0 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cmeta dt{font:10px var(--mono);color:var(--mute);margin-bottom:6px}.cmeta dd{margin:0;font:12px/1.5 var(--mono)}
+.vw{margin-top:clamp(28px,5vw,64px)}
+.vmain{position:relative;display:block;width:100%;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05)}
+.vmain img{width:100%;height:auto;transition:opacity .25s}
+.vz{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#111;border:1px solid #d8d8d4;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s}
+.vmain:hover .vz{transform:translateX(-50%) scale(1.12)}
+.vth{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.va{width:34px;height:34px;border-radius:50%;font:14px var(--mono);color:var(--mute);flex:none}.va:hover{color:var(--fg);background:var(--bg2)}
+.vts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.vts button{flex:none;width:76px;border-radius:5px;overflow:hidden;border:1px solid var(--line);opacity:.5;transition:opacity .2s,transform .2s}
+.vts button img{width:100%;height:auto}.vts button:hover{opacity:.85}.vts button.on{opacity:1;outline:2px solid var(--acc);outline-offset:1px;transform:translateY(-2px)}
+.cgal{margin-top:clamp(28px,5vw,64px)}
+.cstats{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:48px 0 0}
+.cstats div{flex:1;min-width:150px;padding:16px 0 16px 16px;border-right:1px solid var(--line)}.cstats div:first-child{padding-left:0}.cstats div:last-child{border-right:0}
+.cstats b{display:block;font:500 clamp(24px,3vw,36px)/1 var(--mono);letter-spacing:-.04em;color:var(--acc)}.cstats span{font:11px var(--mono);text-transform:uppercase;color:var(--mute)}
+.cbody{padding:44px 0 0;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px)}
 .cbody p{margin:0 0 14px;max-width:62ch}.cbody ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}.cbody li{margin:0 0 8px}
-.ctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.ctags span{font:11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--mute)}
-.cgal{padding:0 0 var(--gap)}
-.cgh{display:flex;justify-content:space-between;padding:0 var(--pad) 10px;font:11px var(--mono);color:var(--mute);text-transform:uppercase}
-.cnav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.cnav button{padding:28px var(--pad);text-align:left}.cnav button+button{text-align:right;border-left:1px solid var(--line)}
-.cnav b{display:block;font:500 clamp(20px,3vw,36px)/1.05 var(--sans);letter-spacing:-.03em;margin-top:6px}.cnav button:hover b{color:var(--acc)}
-@media (max-width:800px){.chead,.cbody{grid-template-columns:1fr}.meta{grid-template-columns:92px 1fr}}
+.xm{font:700 clamp(24px,3vw,36px)/1 var(--mono);letter-spacing:-.04em;margin:clamp(56px,8vw,96px) 0 22px}
+.cfoot{display:flex;gap:22px;margin-top:64px;font:11px var(--mono);color:var(--mute)}.cfoot a{text-decoration:none}.cfoot a:hover{color:var(--acc)}
+@media (max-width:800px){.cbody{grid-template-columns:1fr}.vts button{width:56px}}
 
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:80;background:#050506;color:#eee;display:none;flex-direction:column}
@@ -202,7 +206,8 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 #lb .lt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font:12px var(--mono);gap:12px}
 #lb .lt span{opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lb .stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;touch-action:pan-y}
-#lb .stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .2s}
+#lb .stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transition:opacity .2s;cursor:zoom-in}
+#lb .stage.z{display:block;overflow:auto;touch-action:auto}#lb .stage.z img{max-width:none;max-height:none;width:auto;height:auto;cursor:zoom-out}#lb .stage.z .nv{display:none}
 #lb .nv{position:absolute;top:0;bottom:0;width:18%;display:flex;align-items:center;font:28px var(--mono);color:#fff;opacity:.5}
 #lb .nv:hover{opacity:1}#lb .nv.p{left:0;justify-content:flex-start;padding-left:18px}#lb .nv.n{right:0;justify-content:flex-end;padding-right:18px}
 #lb .strip{display:flex;gap:4px;overflow-x:auto;padding:10px 16px 14px;scrollbar-width:thin}
@@ -258,20 +263,18 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 </section>
 
 <section class="s" id="work" aria-labelledby="h-work">
- <div class="sh">
-  <div><span class="k">01 / Index</span><h2 id="h-work">Selected work</h2><p class="lede">Every project, shown in full. Filter, switch views, or open any project.</p></div>
-  <div class="ctrl" role="group" aria-label="Filter projects"><span id="chips"></span>
-   <span class="seg" role="group" aria-label="View"><button id="vg" class="on" aria-pressed="true">Grid</button><button id="vl" aria-pressed="false">List</button></span></div>
- </div>
- <div id="grid"></div>
- <div id="list"></div>
+ <div class="wrap"><h2 class="mh" id="h-work">Featured</h2><div class="bento" id="bento"></div></div>
 </section>
-<img id="peek" alt="" aria-hidden="true">
 
 <section class="s" id="map" aria-labelledby="h-map">
  <div class="sh"><div><span class="k">02 / Map</span><h2 id="h-map">How the work connects</h2><p class="lede">Projects (filled) linked to the themes they share. Hover to trace, drag to pull a node, click a project to open it.</p></div></div>
  <div id="netfig"><svg id="netsvg" role="img" aria-label="Network of projects and themes"></svg></div>
  <div class="ctrl" id="tags"></div>
+</section>
+
+<section id="all" aria-labelledby="h-all">
+ <div class="allt"><h2 id="h-all" aria-label="All projects"><span id="allty"></span><i class="cur"></i></h2></div>
+ <div class="wrap"><div class="pgrid" id="pgrid"></div></div>
 </section>
 
 <section class="s" id="art" aria-labelledby="h-art">
@@ -298,12 +301,12 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 <footer class="foot"><span>© 2026 Renee Fang</span><span>Toronto, ON</span></footer>
 
 <div id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle" aria-hidden="true">
- <div class="cbar"><button class="tb" id="cclose" aria-label="Close project">✕ Esc</button><span class="k" id="cpath"></span><button class="tb" id="cprev" aria-label="Previous project">←</button><button class="tb" id="cnext" aria-label="Next project">→</button><i class="pg" id="cpg"></i></div>
+ <div class="cbar"><button class="back" id="cclose" aria-label="Back to all work">← All work</button></div>
  <div id="cin"></div>
 </div>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
- <div class="lt"><span id="lbcap"></span><span id="lbn"></span><button class="x" id="lbx" aria-label="Close viewer">✕</button></div>
+ <div class="lt"><span id="lbcap"></span><span id="lbn">Click the image to zoom</span><button class="x" id="lbx" aria-label="Close viewer">✕</button></div>
  <div class="stage" id="lbst"><img id="lbimg" alt=""><button class="nv p" id="lbp" aria-label="Previous image">←</button><button class="nv n" id="lbn2" aria-label="Next image">→</button></div>
  <div class="strip" id="lbs"></div>
 </div>
@@ -311,7 +314,9 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 <div id="pal" role="dialog" aria-modal="true" aria-label="Command menu"><div class="pbox"><input id="pin" placeholder="Search projects, sections, actions…" autocomplete="off" aria-label="Search"><ul id="pl" role="listbox"></ul><div class="ph"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div></div>
 <div id="toast" role="status"></div>
 <script>
-const GAL={"bloom":[["bloom-01.jpg",1600,529],["bloom-02.jpg",978,273],["bloom-03.jpg",1600,336],["bloom-04.jpg",1600,351],["bloom-05.jpg",1152,701],["bloom-06.jpg",1114,678],["bloom-07.jpg",1152,701],["bloom-08.jpg",517,465],["bloom-09.jpg",518,458],["bloom-10.jpg",518,471],["bloom-11.jpg",468,373],["bloom-12.jpg",468,373],["bloom-13.jpg",500,362],["bloom-14.jpg",503,389],["bloom-15.jpg",1600,791],["bloom-16.jpg",777,1600],["bloom-17.jpg",1496,1190],["bloom-18.jpg",733,287],["bloom-19.jpg",1600,968],["bloom-20.jpg",1600,705],["bloom-21.jpg",981,523],["bloom-22.jpg",455,279],["bloom-23.jpg",712,756],["bloom-24.jpg",505,595],["bloom-25.jpg",1014,386],["bloom-26.jpg",787,1600],["bloom-27.jpg",931,595],["bloom-28.jpg",636,338],["bloom-29.jpg",645,395],["bloom-30.jpg",896,651],["bloom-31.jpg",1524,778],["bloom-32.jpg",428,571],["bloom-33.jpg",428,571],["bloom-34.jpg",428,571],["bloom-35.jpg",428,571],["bloom-36.jpg",910,1600],["bloom-37.jpg",1600,1377],["bloom-38.jpg",703,416],["bloom-39.jpg",863,555],["bloom-40.jpg",836,531],["bloom-41.jpg",1600,332]],"anemo":[["anemo-01.jpg",1600,530],["anemo-02.jpg",1001,267],["anemo-03.jpg",1125,688],["anemo-04.jpg",1097,689],["anemo-05.jpg",1600,620],["anemo-06.jpg",502,916],["anemo-07.jpg",182,310],["anemo-08.jpg",182,333],["anemo-09.jpg",213,336],["anemo-10.jpg",363,99],["anemo-11.jpg",980,1600],["anemo-12.jpg",1600,1111],["anemo-13.jpg",1600,1021],["anemo-14.jpg",1600,1475],["anemo-15.jpg",1600,256],["anemo-16.jpg",1600,247],["anemo-17.jpg",1235,1600]],"terra":[["terra-01.jpg",1600,529],["terra-02.jpg",874,485],["terra-03.jpg",1167,670],["terra-04.jpg",933,537],["terra-05.jpg",937,570],["terra-06.jpg",1269,561],["terra-07.jpg",1260,537],["terra-08.jpg",1600,1072],["terra-09.jpg",726,388],["terra-10.jpg",899,1172],["terra-11.jpg",778,941],["terra-12.jpg",1600,1170],["terra-13.jpg",481,919],["terra-14.jpg",1508,919],["terra-15.jpg",1600,348],["terra-16.jpg",1600,348],["terra-17.jpg",1158,1042],["terra-18.jpg",648,446],["terra-19.jpg",1600,478],["terra-20.jpg",1241,1600],["terra-21.jpg",1600,498],["terra-22.jpg",1600,479],["terra-23.jpg",1600,542],["terra-24.jpg",1600,878],["terra-25.jpg",932,826],["terra-26.jpg",1133,826],["terra-27.jpg",1043,826],["terra-28.jpg",1278,812],["terra-29.jpg",1492,1117],["terra-30.jpg",1600,1379],["terra-31.jpg",1600,882],["terra-32.jpg",1377,1232],["terra-33.jpg",1142,836],["terra-34.jpg",1557,1206],["terra-35.jpg",1496,1120]],"chinook":[["chinook-01.jpg",1600,529],["chinook-02.jpg",1600,792],["chinook-03.jpg",1600,521],["chinook-04.jpg",1600,1154],["chinook-05.jpg",936,1600],["chinook-06.jpg",936,1600],["chinook-07.jpg",1600,1046],["chinook-08.jpg",855,1033],["chinook-09.jpg",855,1033],["chinook-10.jpg",855,1033],["chinook-11.jpg",855,1033],["chinook-12.jpg",1600,1038],["chinook-13.jpg",854,587],["chinook-14.jpg",753,243],["chinook-15.jpg",753,392],["chinook-16.jpg",1600,1381],["chinook-17.jpg",1600,1141]],"cover":[["cover-01.jpg",1600,1019],["cover-02.jpg",1600,1019],["cover-03.jpg",1600,1403],["cover-04.jpg",1600,900],["cover-05.jpg",1600,900],["cover-06.jpg",1600,900],["cover-07.jpg",1600,900]],"wm":[["wm-01.jpg",1600,517],["wm-02.jpg",1600,517],["wm-03.jpg",1600,1026],["wm-04.jpg",1600,697],["wm-05.jpg",1600,698]],"kpmb":[["kpmb-01.jpg",848,1600],["kpmb-02.jpg",1550,1439],["kpmb-03.jpg",1143,1600]],"sketch":[["sketch-06.jpg",648,432],["sketch-01.jpg",648,432],["sketch-11.jpg",648,432],["sketch-31.jpg",648,432],["sketch-21.jpg",648,432],["sketch-16.jpg",648,432],["sketch-26.jpg",648,432],["sketch-09.jpg",648,432],["sketch-04.jpg",648,432],["sketch-14.jpg",648,432],["sketch-34.jpg",648,432],["sketch-24.jpg",648,432],["sketch-19.jpg",648,432],["sketch-29.jpg",648,432],["sketch-07.jpg",648,432],["sketch-02.jpg",648,432],["sketch-12.jpg",648,432],["sketch-32.jpg",648,432],["sketch-22.jpg",648,432],["sketch-17.jpg",648,432],["sketch-27.jpg",648,432],["sketch-10.jpg",648,432],["sketch-05.jpg",648,432],["sketch-15.jpg",648,432],["sketch-35.jpg",648,432],["sketch-25.jpg",648,432],["sketch-20.jpg",648,432],["sketch-30.jpg",648,432],["sketch-08.jpg",648,432],["sketch-03.jpg",648,432],["sketch-13.jpg",648,432],["sketch-33.jpg",648,432],["sketch-23.jpg",648,432],["sketch-18.jpg",648,432],["sketch-28.jpg",648,432]],"quiet":[["quiet-01.jpg",1065,1600],["quiet-02.jpg",1070,1600],["quiet-03.jpg",1058,1600]],"organic":[["organic-01.jpg",1245,1600],["organic-02.jpg",1201,1600],["organic-03.jpg",1513,1600]],"archst":[["archst-01.jpg",1091,1220],["archst-02.jpg",1101,1553],["archst-03.jpg",1600,1181]],"preston":[["preston-01.jpg",1600,1384],["preston-02.jpg",1028,547],["preston-03.jpg",1024,537],["preston-04.jpg",1600,974],["preston-05.jpg",710,598],["preston-06.jpg",711,595],["preston-07.jpg",711,595],["preston-08.jpg",1024,1062],["preston-09.jpg",1600,680],["preston-10.jpg",420,486],["preston-11.jpg",397,486],["preston-12.jpg",594,486],["preston-13.jpg",652,486],["preston-14.jpg",1600,728],["preston-15.jpg",692,1038],["preston-16.jpg",692,1038],["preston-17.jpg",692,1038],["preston-18.jpg",854,587],["preston-19.jpg",854,587],["preston-20.jpg",854,587]],"invalides":[["invalides-01.jpg",1600,1383],["invalides-02.jpg",1204,1600],["invalides-03.jpg",1197,1600]],"seams":[["seams-01.jpg",854,587],["seams-02.jpg",854,587],["seams-03.jpg",537,580],["seams-04.jpg",412,284],["seams-05.jpg",537,584],["seams-06.jpg",803,284],["seams-07.jpg",779,851],["seams-08.jpg",362,437],["seams-09.jpg",702,922],["seams-10.jpg",850,470],["seams-11.jpg",751,240]]};
+const GAL={"bloom":[["bloom-01.jpg",1600,529],["bloom-02.jpg",978,273],["bloom-03.jpg",1600,336],["bloom-04.jpg",1600,351],["bloom-05.jpg",1152,701],["bloom-06.jpg",1114,678],["bloom-07.jpg",1152,701],["bloom-08.jpg",517,465],["bloom-09.jpg",518,458],["bloom-10.jpg",518,471],["bloom-11.jpg",468,373],["bloom-12.jpg",468,373],["bloom-13.jpg",500,362],["bloom-14.jpg",503,389],["bloom-15.jpg",1600,791],["bloom-16.jpg",777,1600],["bloom-17.jpg",1496,1190],["bloom-18.jpg",733,287],["bloom-19.jpg",1600,968],["bloom-20.jpg",1600,705],["bloom-21.jpg",981,523],["bloom-22.jpg",455,279],["bloom-23.jpg",712,756],["bloom-24.jpg",505,595],["bloom-25.jpg",1014,386],["bloom-26.jpg",787,1600],["bloom-27.jpg",931,595],["bloom-28.jpg",636,338],["bloom-29.jpg",645,395],["bloom-30.jpg",896,651],["bloom-31.jpg",1524,778],["bloom-32.jpg",428,571],["bloom-33.jpg",428,571],["bloom-34.jpg",428,571],["bloom-35.jpg",428,571],["bloom-36.jpg",910,1600],["bloom-37.jpg",1600,1377],["bloom-38.jpg",703,416],["bloom-39.jpg",863,555],["bloom-40.jpg",836,531],["bloom-41.jpg",1600,332]],"anemo":[["anemo-01.jpg",1600,530],["anemo-02.jpg",1001,267],["anemo-03.jpg",1125,688],["anemo-04.jpg",1097,689],["anemo-05.jpg",1600,620],["anemo-06.jpg",502,916],["anemo-07.jpg",182,310],["anemo-08.jpg",182,333],["anemo-09.jpg",213,336],["anemo-10.jpg",363,99],["anemo-11.jpg",980,1600],["anemo-12.jpg",1600,1111],["anemo-13.jpg",1600,1021],["anemo-14.jpg",1600,1475],["anemo-15.jpg",1600,256],["anemo-16.jpg",1600,247],["anemo-17.jpg",1235,1600]],"terra":[["terra-01.jpg",1600,529],["terra-02.jpg",874,485],["terra-03.jpg",1167,670],["terra-04.jpg",933,537],["terra-05.jpg",937,570],["terra-06.jpg",1269,561],["terra-07.jpg",1260,537],["terra-08.jpg",1600,1072],["terra-09.jpg",726,388],["terra-10.jpg",899,1172],["terra-11.jpg",778,941],["terra-12.jpg",1600,1170],["terra-13.jpg",481,919],["terra-14.jpg",1508,919],["terra-15.jpg",1600,348],["terra-16.jpg",1600,348],["terra-17.jpg",1158,1042],["terra-18.jpg",648,446],["terra-19.jpg",1600,478],["terra-20.jpg",1241,1600],["terra-21.jpg",1600,498],["terra-22.jpg",1600,479],["terra-23.jpg",1600,542],["terra-24.jpg",1600,878],["terra-25.jpg",932,826],["terra-26.jpg",1133,826],["terra-27.jpg",1043,826],["terra-28.jpg",1278,812],["terra-29.jpg",1492,1117],["terra-30.jpg",1600,1379],["terra-31.jpg",1600,882],["terra-32.jpg",1377,1232],["terra-33.jpg",1142,836],["terra-34.jpg",1557,1206],["terra-35.jpg",1496,1120]],"chinook":[["chinook-01.jpg",1600,529],["chinook-02.jpg",1600,792],["chinook-03.jpg",1600,521],["chinook-04.jpg",1600,1154],["chinook-05.jpg",936,1600],["chinook-06.jpg",936,1600],["chinook-07.jpg",1600,1046],["chinook-08.jpg",855,1033],["chinook-09.jpg",855,1033],["chinook-10.jpg",855,1033],["chinook-11.jpg",855,1033],["chinook-12.jpg",1600,1038],["chinook-13.jpg",854,587],["chinook-14.jpg",753,243],["chinook-15.jpg",753,392],["chinook-16.jpg",1600,1381],["chinook-17.jpg",1600,1141]],"cover":[["cover-01.jpg",1600,1019],["cover-02.jpg",1600,1019],["cover-03.jpg",1600,1403],["cover-04.jpg",1600,900],["cover-05.jpg",1600,900],["cover-06.jpg",1600,900],["cover-07.jpg",1600,900]],"wm":[["wm-01.jpg",1600,517],["wm-02.jpg",1600,517],["wm-03.jpg",1600,1026],["wm-04.jpg",1600,697],["wm-05.jpg",1600,698]],"kpmb":[["kpmb-01.jpg",848,1600],["kpmb-02.jpg",1550,1439],["kpmb-03.jpg",1143,1600]],"sketch":[["sketch-06.jpg",1400,933],["sketch-01.jpg",1400,933],["sketch-11.jpg",1400,933],["sketch-31.jpg",1400,933],["sketch-21.jpg",1400,933],["sketch-16.jpg",1400,933],["sketch-26.jpg",1400,933],["sketch-09.jpg",1400,933],["sketch-04.jpg",1400,933],["sketch-14.jpg",1400,933],["sketch-34.jpg",1400,933],["sketch-24.jpg",1400,933],["sketch-19.jpg",1400,933],["sketch-29.jpg",1400,933],["sketch-07.jpg",1400,933],["sketch-02.jpg",1400,933],["sketch-12.jpg",1400,933],["sketch-32.jpg",1400,933],["sketch-22.jpg",1400,933],["sketch-17.jpg",1400,933],["sketch-27.jpg",1400,933],["sketch-10.jpg",1400,933],["sketch-05.jpg",1400,933],["sketch-15.jpg",1400,933],["sketch-35.jpg",1400,933],["sketch-25.jpg",1400,933],["sketch-20.jpg",1400,933],["sketch-30.jpg",1400,933],["sketch-08.jpg",1400,933],["sketch-03.jpg",1400,933],["sketch-13.jpg",1400,933],["sketch-33.jpg",1400,933],["sketch-23.jpg",1400,933],["sketch-18.jpg",1400,933],["sketch-28.jpg",1400,933]],"quiet":[["quiet-01.jpg",933,1400],["quiet-02.jpg",936,1400],["quiet-03.jpg",919,1400]],"organic":[["organic-01.jpg",1090,1400],["organic-02.jpg",1051,1400],["organic-03.jpg",1363,1400]],"archst":[["archst-01.jpg",1091,1220],["archst-02.jpg",992,1400],["archst-03.jpg",1400,1033]],"preston":[["preston-01.jpg",1600,1384],["preston-02.jpg",1028,547],["preston-03.jpg",1024,537],["preston-04.jpg",1600,974],["preston-05.jpg",710,598],["preston-06.jpg",711,595],["preston-07.jpg",711,595],["preston-08.jpg",1024,1062],["preston-09.jpg",1600,680],["preston-10.jpg",420,486],["preston-11.jpg",397,486],["preston-12.jpg",594,486],["preston-13.jpg",652,486],["preston-14.jpg",1600,728],["preston-15.jpg",692,1038],["preston-16.jpg",692,1038],["preston-17.jpg",692,1038],["preston-18.jpg",854,587],["preston-19.jpg",854,587],["preston-20.jpg",854,587]],"invalides":[["invalides-01.jpg",1600,1383],["invalides-02.jpg",1204,1600],["invalides-03.jpg",1197,1600]],"seams":[["seams-01.jpg",854,587],["seams-02.jpg",854,587],["seams-03.jpg",537,580],["seams-04.jpg",412,284],["seams-05.jpg",537,584],["seams-06.jpg",803,284],["seams-07.jpg",779,851],["seams-08.jpg",362,437],["seams-09.jpg",702,922],["seams-10.jpg",850,470],["seams-11.jpg",751,240]]};
+const SPR={"bloom":[["bloom-01.jpg",2400,1553],["bloom-02.jpg",2400,1553],["bloom-03.jpg",2400,1553],["bloom-04.jpg",2400,1553],["bloom-05.jpg",2400,1553]],"anemo":[["anemo-01.jpg",2400,1553],["anemo-02.jpg",2400,1553],["anemo-03.jpg",2400,1553],["anemo-04.jpg",2400,1553],["anemo-05.jpg",2400,1553]],"terra":[["terra-01.jpg",2400,1553],["terra-02.jpg",2400,1553],["terra-03.jpg",2400,1553],["terra-04.jpg",2400,1553],["terra-05.jpg",2400,1553]],"chinook":[["chinook-01.jpg",2400,1553],["chinook-02.jpg",2400,1553],["chinook-03.jpg",2400,1553],["chinook-04.jpg",2400,1553]],"cover":[["cover-01.jpg",2400,1553]],"wm":[["wm-01.jpg",2400,1553]],"kpmb":[["kpmb-01.jpg",2400,1553]],"preston":[["preston-01.jpg",2400,1553],["preston-02.jpg",2400,1553],["preston-03.jpg",2400,1553],["preston-04.jpg",2400,1553]],"invalides":[["invalides-01.jpg",2400,1553],["invalides-02.jpg",2400,1553]],"seams":[["seams-01.jpg",2400,1553],["seams-02.jpg",2400,1553],["seams-03.jpg",2400,1553],["seams-04.jpg",2400,1553]]};
+const HI=new Set(["sketch-06.jpg","sketch-01.jpg","sketch-11.jpg","sketch-31.jpg","sketch-21.jpg","sketch-16.jpg","sketch-26.jpg","sketch-09.jpg","sketch-04.jpg","sketch-14.jpg","sketch-34.jpg","sketch-24.jpg","sketch-19.jpg","sketch-29.jpg","sketch-07.jpg","sketch-02.jpg","sketch-12.jpg","sketch-32.jpg","sketch-22.jpg","sketch-17.jpg","sketch-27.jpg","sketch-10.jpg","sketch-05.jpg","sketch-15.jpg","sketch-35.jpg","sketch-25.jpg","sketch-20.jpg","sketch-30.jpg","sketch-08.jpg","sketch-03.jpg","sketch-13.jpg","sketch-33.jpg","sketch-23.jpg","sketch-18.jpg","sketch-28.jpg","quiet-01.jpg","quiet-02.jpg","quiet-03.jpg","organic-01.jpg","organic-02.jpg","organic-03.jpg","archst-02.jpg","archst-03.jpg"]);
 const PJ=[
  {k:"bloom",t:"BLOOMfontein",cat:"Research",yr:2023,cover:1,
   one:"Maple veneer shingles that curl open with humidity and close as it dries, with no power, for an orchid research greenhouse.",
@@ -335,7 +340,6 @@ const PJ=[
   meta:[["Course","ARCH 570, University of Waterloo"],["Site","Quesnel, British Columbia"],["Date","Dec 2023, redeveloped 2026"],["Team","Catherine Leung (2023 competition design)"],["Instructor","Terri Boake"],["Role","Design, digital modelling, visualization, technical and structural development"],["Tools","Rhino, Enscape, Photoshop, Illustrator"]],
   stats:[["174.9 m","span between bearings"],["75 m","river to mast crown"]],
   txt:["Shaped after the Chinook salmon whose numbers in the Fraser have collapsed, the bridge is a weathering steel truss held by cables and tension rods that recall fishing lines. Beneath it, a viewing platform reached by stairs offers telescopes and signage about the river's ecology.","Weathering steel suits the site: its rust-like surface becomes a stable patina that protects the structure without paint. In 2026 I rebuilt the 2023 form as a buildable structure, with inclined Warren trusses, a cable-supported deck, mast and pile connections, and an inhabited section through the platform."],
-  li:["The last two images are the original 2023 competition version"],
   caps:{16:"2023 competition version",17:"2023 competition version"},
   tags:[4,7,1]},
  {k:"seams",t:"Between the Seams",cat:"Studio",yr:2025,cover:1,
@@ -418,7 +422,8 @@ const JOBS=[
  {o:"Cover",r:"Junior Architectural Designer",c:"Los Angeles",a:2023.33,b:2023.67,d:"May – Aug 2023",p:"cover",li:["Design of prefabricated homes using automotive, aerospace and software methods","Physical prototypes, 3D models, renderings and drawings for the V2 home","Integrated code into Rhino modelling workflows with the software team"]},
  {o:"BLOOMfontein research",r:"Design Researcher, with Prof. David Correa",c:"Waterloo",a:2023.67,b:2025.55,d:"2023 – published Jul 2025",p:"bloom",li:["Prototyped wood bilayer actuators and an elastic kinetic mechanism that amplifies their motion","Tested the proof-of-concept shingle: faster response through a larger range than bilayers alone","Co-authored the CRC Press paper and presented at ICSA 2025, Antwerp"]},
  {o:"BDP Quadrangle",r:"Architectural Assistant",c:"Toronto",a:2022.67,b:2023,d:"Sep – Dec 2022",li:["Drafted high-rise residential and mixed-use towers in Revit for Downtown Markham, Vaughan and Toronto","Integrated building codes into high-rise workflows; visuals for client and coordination meetings"]},
- {o:"KPMB Architects",r:"Architectural Intern",c:"Toronto",a:2022,b:2022.33,d:"Jan – Apr 2022",li:["Physical and digital models for the United Church of Canada project","Measured drawings of existing conditions from site measurements","Material sample boards and supplier coordination"]}
+ {o:"KPMB Architects",r:"Architectural Intern",c:"Toronto",a:2022,b:2022.33,d:"Jan – Apr 2022",li:["Physical and digital models for the United Church of Canada project","Measured drawings of existing conditions from site measurements","Material sample boards and supplier coordination"]},
+ {o:"Cumming & Partners",r:"Administrative Assistant (internship)",c:"Toronto",a:2019.42,b:2019.75,d:"Jun – Sep 2019",li:["Administered the law firm's closed cases to Law Society of Ontario requirements","Administrative support for the office: filing, typing, copying, binding and scanning","Helped the office manager organize firm events"]}
 ];
 const EDU=[
  {o:"University of Toronto, Daniels Faculty",r:"Master of Architecture, Advanced Standing",a:2026.6,b:2028.45,d:"Aug 2026 – Jun 2028 (expected)"},
@@ -466,27 +471,15 @@ function layout(g){const W=g.el.clientWidth;if(!W||W===g.w)return;g.w=W;
 new ResizeObserver(()=>GALS.forEach(g=>{if(g.el.isConnected)layout(g)})).observe(document.body);
 const capsOf=p=>p.imgs.map((x,i)=>[x[0],x[1],x[2],(p.caps&&p.caps[i+1])||'']);
 
-/* ---------- index: grid + list ---------- */
-const CATS=['All','Research','Independent','Studio','Professional','Art'];
-let cat='All';
-$('#chips').innerHTML=CATS.map(c=>`<button class="chip${c==='All'?' on':''}" data-c="${c}">${c}</button>`).join('');
+/* ---------- work: featured bento + all projects ---------- */
 const cov=p=>p.imgs[(p.cover||1)-1];
-$('#grid').innerHTML=PJ.map(p=>{const c=cov(p);return `<button class="card rv" data-p="${p.i}" data-cat="${p.cat}" aria-label="Open ${esc(p.t)}">
- <img src="${SRC(c[0])}" width="${c[1]}" height="${c[2]}" alt="" loading="lazy" decoding="async">
- <span class="lab">${p.n}</span>
- <span class="ov"><span class="row"><span>${esc(p.cat)}</span><span>${p.yr}</span></span><span><span class="t">${esc(p.t)}</span><p>${esc(p.one)}</p></span></span></button>`}).join('');
-$('#list').innerHTML=PJ.map(p=>`<button class="lrow" data-p="${p.i}" data-cat="${p.cat}"><span class="n">${p.n}</span><span class="t">${esc(p.t)}</span><span class="c">${esc(p.cat)} · ${esc(p.sub)}</span><span class="y">${p.yr}</span></button>`).join('');
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;
- $$('.chip').forEach(x=>x.classList.toggle('on',x===b));
- $$('#grid .card,#list .lrow').forEach(el=>el.classList.toggle('hide',cat!=='All'&&el.dataset.cat!==cat))});
-const setView=v=>{document.body.classList.toggle('view-list',v==='list');$('#vg').classList.toggle('on',v!=='list');$('#vl').classList.toggle('on',v==='list');$('#vg').setAttribute('aria-pressed',v!=='list');$('#vl').setAttribute('aria-pressed',v==='list')};
-$('#vg').onclick=()=>setView('grid');$('#vl').onclick=()=>setView('list');
-/* list hover preview follows the cursor */
-const peek=$('#peek');
-$('#list').addEventListener('pointermove',e=>{const r=e.target.closest('.lrow');if(!r||e.pointerType!=='mouse'){peek.classList.remove('on');return}
- const p=PJ[+r.dataset.p],c=cov(p);if(peek.dataset.k!==p.k){peek.src=SRC(c[0]);peek.dataset.k=p.k}
- peek.style.left=(e.clientX+180)+'px';peek.style.top=e.clientY+'px';peek.classList.add('on')});
-$('#list').addEventListener('pointerleave',()=>peek.classList.remove('on'));
+const cimg=p=>{const s=SPR[p.k];if(s)return['img/s/t/'+s[0][0],s[0][1],s[0][2]];const c=cov(p);return[SRC(c[0]),c[1],c[2]]};
+const pcard=(p,cls='rv')=>{const c=cimg(p);return `<button class="pc ${cls}" data-p="${p.i}" aria-label="Open ${esc(p.t)}"><span class="top"><span>${esc(p.cat)}</span><span class="arr">↗</span></span><span class="im"><img src="${c[0]}" width="${c[1]}" height="${c[2]}" alt="" loading="lazy" decoding="async"></span><span class="bot"><span class="t">${esc(p.t)}</span><span class="y">${p.yr}</span></span></button>`};
+const FEAT=['bloom','anemo','chinook','terra','preston'].map(k=>PJ.find(p=>p.k===k));
+$('#bento').innerHTML=FEAT.map((p,i)=>pcard(p,i<2?'rv lg':'rv')).join('');
+$('#pgrid').innerHTML=PJ.map(p=>pcard(p)).join('');
+(()=>{const T='ALL PROJECTS:',el=$('#allty');if(still){el.textContent=T;return}
+ new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();let n=0;const st=()=>{el.textContent=T.slice(0,++n);if(n<T.length)setTimeout(st,70)};st()},{threshold:.6}).observe($('.allt'))})();
 
 /* ---------- art series inline (whole series) ---------- */
 const ART=PJ.filter(p=>p.cat==='Art');
@@ -494,8 +487,8 @@ $('#series').innerHTML=ART.map(p=>`<div class="series rv"><header><div><span cla
 $$('.sg').forEach(el=>{const p=PJ.find(x=>x.k===el.dataset.k);jgal(el,capsOf(p),p.t)});
 
 /* ---------- CV ---------- */
-const Y0=2020,Y1=2028.5,X=v=>((v-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
-$('#tl').innerHTML=`<div class="axis"><span>Organization</span><div class="yrs">${[2020,2021,2022,2023,2024,2025,2026,2027,2028].map(y=>`<span style="left:${X(y)}">${y}</span>`).join('')}</div></div>`+
+const Y0=2019,Y1=2028.5,X=v=>((v-Y0)/(Y1-Y0)*100).toFixed(2)+'%';
+$('#tl').innerHTML=`<div class="axis"><span>Organization</span><div class="yrs">${[2019,2020,2021,2022,2023,2024,2025,2026,2027,2028].map(y=>`<span style="left:${X(y)}">${y}</span>`).join('')}</div></div>`+
  [...JOBS.map(j=>({...j,edu:0})),...EDU.map(j=>({...j,edu:1}))].map((j,ix)=>`<button class="job${j.edu?' edu':''}" aria-expanded="false"><div><div class="o">${esc(j.o)}</div><div class="r">${esc(j.r)}${j.c?' · '+esc(j.c):''}</div><div class="d">${esc(j.d)}</div></div>
  <div class="track" aria-hidden="true"><i style="left:${X(j.a)};width:calc(${X(j.b)} - ${X(j.a)})"></i></div>
  <div class="jx">${j.li?`<ul>${j.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${j.p?`<span class="go" data-p="${PJ.findIndex(p=>p.k===j.p)}">Open project ↗</span>`:''}</div></button>`).join('');
@@ -505,43 +498,57 @@ $('#pub').innerHTML=PUB.map(a=>`<li><span class="y">${a[0]}</span><span><a href=
 $('#exh').innerHTML=EXH.map(a=>`<li><span class="y">${a[0]}</span><a href="#" data-p="${PJ.findIndex(p=>p.k===a[2])}">${esc(a[1])}</a></li>`).join('');
 $('#sk').innerHTML=SK.map(a=>`<li><span><b>${esc(a[0])}</b><br>${esc(a[1])}</span></li>`).join('');
 
-/* ---------- case view ---------- */
-const cs=$('#case'),cin=$('#cin');let cur=-1,lastFocus=null;
+/* ---------- project page ---------- */
+const cs=$('#case'),cin=$('#cin');let cur=-1,lastFocus=null,stepV=null;
 function openCase(i,push=true){const p=PJ[i];if(!p)return;if(cur<0)lastFocus=document.activeElement;cur=i;
- const nx=PJ[(i+1)%PJ.length],pv=PJ[(i-1+PJ.length)%PJ.length];
- $('#cpath').textContent=`${p.cat} · ${p.t}`;
- cin.innerHTML=`<div class="chead"><div><span class="k">${p.n} · ${esc(p.cat)} · ${p.yr}</span><h2 id="ctitle">${esc(p.t)}</h2><p class="sub">${esc(p.sub)}</p><p class="one">${esc(p.one)}</p>
-  ${p.tags&&p.tags.length?`<div class="ctags">${p.tags.map(t=>`<span>${esc(TH[t])}</span>`).join('')}</div>`:''}</div>
-  <dl class="meta">${p.meta.map(m=>`<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join('')}</dl></div>
+ const S=SPR[p.k],more=[1,2,3].map(n=>PJ[(i+n)%PJ.length]);
+ cin.innerHTML=`<div class="cw">
+  <div class="crow"><span>${esc(p.cat)}</span><span>${p.yr}</span></div>
+  <h2 id="ctitle">${esc(p.t)}<i>.</i></h2>
+  <p class="one">${esc(p.one)}</p>
+  <dl class="cmeta">${p.meta.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
+  ${S?`<div class="vw"><button class="vmain" id="vmain" aria-label="Enlarge this spread"><img id="vimg" alt="${esc(p.t)}, portfolio spread" width="${S[0][1]}" height="${S[0][2]}"><span class="vz" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg></span></button>
+   ${S.length>1?`<div class="vth"><button class="va" id="vprev" aria-label="Previous spread">←</button><span class="vts" id="vts">${S.map((s,j)=>`<button data-j="${j}" aria-label="Spread ${j+1}"><img src="img/s/t/${s[0]}" alt="" loading="lazy"></button>`).join('')}</span><button class="va" id="vnext" aria-label="Next spread">→</button></div>`:''}</div>`
+    :`<div class="cgal" id="cgal"></div>`}
   ${p.stats?`<div class="cstats">${p.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}
   <div class="cbody"><div>${p.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div><div>${p.li?`<ul>${p.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>
-  <div class="cgh"><span>Gallery</span><span>Click an image to enlarge</span></div>
-  <div class="cgal" id="cgal"></div>
-  <div class="cnav"><button data-p="${pv.i}"><span class="k">← Previous · ${pv.n}</span><b>${esc(pv.t)}</b></button><button data-p="${nx.i}"><span class="k">Next · ${nx.n} →</span><b>${esc(nx.t)}</b></button></div>`;
+  <h3 class="xm">Explore more</h3>
+  <div class="pgrid">${more.map(q=>pcard(q,'sm')).join('')}</div>
+  <div class="cfoot"><a href="mailto:reneefang84@outlook.com">Email</a><span>© 2026</span></div></div>`;
  cs.classList.add('on');cs.setAttribute('aria-hidden','false');cs.scrollTop=0;document.body.style.overflow='hidden';
  GALS.forEach((g,ix)=>{if(g.case)GALS[ix]={el:document.createElement('div'),items:[],w:1}});
- const g=jgal($('#cgal'),capsOf(p),p.t);g.case=1;
- requestAnimationFrame(()=>layout(g));
+ stepV=null;
+ if(S){let vi=0;const im=$('#vimg'),G={items:S,ctx:p.t,spr:1};
+  const show=j=>{vi=(j+S.length)%S.length;im.style.opacity=.3;im.onload=()=>im.style.opacity=1;im.src='img/s/'+S[vi][0];
+   $$('#vts button').forEach((x,n)=>x.classList.toggle('on',n===vi));if(S[vi+1])new Image().src='img/s/'+S[vi+1][0]};
+  show(0);stepV=n=>show(vi+n);
+  $('#vmain').onclick=()=>openLB(G,vi);
+  if(S.length>1){$('#vprev').onclick=()=>show(vi-1);$('#vnext').onclick=()=>show(vi+1);$('#vts').onclick=e=>{const t=e.target.closest('[data-j]');if(t)show(+t.dataset.j)}}
+ }else{const g=jgal($('#cgal'),capsOf(p),p.t);g.case=1;requestAnimationFrame(()=>layout(g))}
  if(push)history.replaceState(null,'','#/'+p.k);
  $('#cclose').focus({preventScroll:true})}
-function closeCase(){if(cur<0)return;cur=-1;cs.classList.remove('on');cs.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);if(lastFocus)lastFocus.focus({preventScroll:true})}
-$('#cclose').onclick=closeCase;$('#cprev').onclick=()=>openCase((cur-1+PJ.length)%PJ.length);$('#cnext').onclick=()=>openCase((cur+1)%PJ.length);
-cs.addEventListener('scroll',()=>{$('#cpg').style.width=(100*cs.scrollTop/Math.max(1,cs.scrollHeight-cs.clientHeight))+'%'},{passive:true});
+function closeCase(){if(cur<0)return;cur=-1;stepV=null;cs.classList.remove('on');cs.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);if(lastFocus)lastFocus.focus({preventScroll:true})}
+$('#cclose').onclick=closeCase;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(!t)return;e.preventDefault();openCase(+t.dataset.p)});
 
 /* ---------- lightbox ---------- */
-const lb=$('#lb'),li=$('#lbimg');let LG=null,LI=0;
+const lb=$('#lb'),li=$('#lbimg'),lst=$('#lbst');let LG=null,LI=0;
+const BIG=(g,it)=>g.spr?'img/s/'+it[0]:(HI.has(it[0])?'img/h/':'img/g/')+it[0];
+const SM=(g,it)=>g.spr?'img/s/t/'+it[0]:'img/g/'+it[0];
 function openLB(g,i){LG=g;LI=i;lb.classList.add('on');
- $('#lbs').innerHTML=g.items.map((x,j)=>`<img src="${SRC(x[0])}" data-j="${j}" alt="" loading="lazy">`).join('');showLB();$('#lbx').focus({preventScroll:true})}
-function showLB(){const it=LG.items[LI];li.style.opacity=.2;li.onload=()=>li.style.opacity=1;li.src=SRC(it[0]);li.alt=it[3]||LG.ctx;
- $('#lbcap').textContent=LG.ctx+(it[3]?' · '+it[3]:'');$('#lbn').textContent=pad(LI+1)+' / '+pad(LG.items.length);
+ $('#lbs').innerHTML=g.items.length>1?g.items.map((x,j)=>`<img src="${SM(g,x)}" data-j="${j}" alt="" loading="lazy">`).join(''):'';showLB();$('#lbx').focus({preventScroll:true})}
+function showLB(){const it=LG.items[LI];lst.classList.remove('z');li.style.opacity=.2;li.onload=()=>li.style.opacity=1;li.src=BIG(LG,it);li.alt=it[3]||LG.ctx;
+ $('#lbcap').textContent=LG.ctx+(it[3]?' · '+it[3]:'');
  $$('#lbs img').forEach((x,j)=>x.classList.toggle('on',j===LI));const on=$('#lbs img.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 const stepLB=d=>{LI=(LI+d+LG.items.length)%LG.items.length;showLB()};
-const closeLB=()=>{lb.classList.remove('on');LG=null};
+const closeLB=()=>{lb.classList.remove('on');lst.classList.remove('z');LG=null};
 $('#lbx').onclick=closeLB;$('#lbp').onclick=()=>stepLB(-1);$('#lbn2').onclick=()=>stepLB(1);
 $('#lbs').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t){LI=+t.dataset.j;showLB()}});
-let sx=null;$('#lbst').addEventListener('pointerdown',e=>{sx=e.clientX});
-$('#lbst').addEventListener('pointerup',e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40)stepLB(d<0?1:-1)});
+/* click the image to zoom to full size, click again to fit */
+li.addEventListener('click',e=>{const r=li.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+ const z=lst.classList.toggle('z');if(z){lst.scrollLeft=fx*lst.scrollWidth-lst.clientWidth/2;lst.scrollTop=fy*lst.scrollHeight-lst.clientHeight/2}});
+let sx=null;lst.addEventListener('pointerdown',e=>{sx=lst.classList.contains('z')?null:e.clientX});
+lst.addEventListener('pointerup',e=>{if(sx==null)return;const dd=e.clientX-sx;sx=null;if(Math.abs(dd)>40)stepLB(dd<0?1:-1)});
 document.addEventListener('click',e=>{const f=e.target.closest('figure[data-g]');if(f)openLB(GALS[+f.dataset.g],+f.dataset.ix)});
 document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('figure[data-g]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLB(GALS[+f.dataset.g],+f.dataset.ix)}});
 
@@ -549,12 +556,9 @@ document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.close
 const pal=$('#pal'),pin=$('#pin'),pl=$('#pl');let PI=0,PR=[];
 const ACTS=[
  ...PJ.map(p=>({l:p.t,h:p.cat+' · '+p.yr,s:(p.t+' '+p.cat+' '+p.sub+' '+(p.tags||[]).map(t=>TH[t]).join(' ')).toLowerCase(),f:()=>openCase(p.i)})),
- ...[['Work','work'],['Map of connections','map'],['Art','art'],['CV and experience','cv'],['Contact','contact']].map(([l,id])=>({l:'Go to '+l,h:'Section',s:l.toLowerCase(),f:()=>{closeCase();document.getElementById(id).scrollIntoView()}})),
+ ...[['Featured work','work'],['Map of connections','map'],['All projects','all'],['Art','art'],['CV and experience','cv'],['Contact','contact']].map(([l,id])=>({l:'Go to '+l,h:'Section',s:l.toLowerCase(),f:()=>{closeCase();document.getElementById(id).scrollIntoView()}})),
  {l:'Copy email address',h:'Action',s:'email copy contact',f:()=>{navigator.clipboard&&navigator.clipboard.writeText('reneefang84@outlook.com').then(()=>toast('Email copied'),()=>toast('reneefang84@outlook.com'))}},
- {l:'Switch light / dark',h:'Action',s:'theme dark light mode',f:()=>setTheme(isDark()?'light':'dark')},
- {l:'Show projects as a list',h:'Action',s:'list view table',f:()=>{setView('list');$('#work').scrollIntoView()}},
- {l:'Show projects as a grid',h:'Action',s:'grid view',f:()=>{setView('grid');$('#work').scrollIntoView()}},
- ...CATS.slice(1).map(c=>({l:'Filter: '+c,h:'Filter',s:('filter '+c).toLowerCase(),f:()=>{$(`.chip[data-c="${c}"]`).click();closeCase();$('#work').scrollIntoView()}}))];
+ {l:'Switch light / dark',h:'Action',s:'theme dark light mode',f:()=>setTheme(isDark()?'light':'dark')}];
 function renderPal(){const q=pin.value.trim().toLowerCase();PR=q?ACTS.filter(a=>q.split(/\s+/).every(w=>a.s.includes(w)||a.l.toLowerCase().includes(w))):ACTS;PI=Math.min(PI,Math.max(0,PR.length-1));
  pl.innerHTML=PR.map((a,i)=>`<li role="option" data-a="${i}" class="${i===PI?'on':''}" aria-selected="${i===PI}"><span>${esc(a.l)}</span><small>${esc(a.h)}</small></li>`).join('')||'<li><span>No matches</span></li>';
  const on=pl.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})}
@@ -574,7 +578,7 @@ addEventListener('keydown',e=>{
  if(pal.classList.contains('on')){if(e.key==='Escape')closePal();return}
  if(lb.classList.contains('on')){if(e.key==='Escape')closeLB();else if(e.key==='ArrowRight')stepLB(1);else if(e.key==='ArrowLeft')stepLB(-1);return}
  if(e.key==='/'&&!/input|textarea/i.test(e.target.tagName)){e.preventDefault();openPal();return}
- if(cur>=0){if(e.key==='Escape')closeCase();else if(e.key===']')openCase((cur+1)%PJ.length);else if(e.key==='[')openCase((cur-1+PJ.length)%PJ.length)}});
+ if(cur>=0){if(e.key==='Escape')closeCase();else if(e.key==='ArrowRight'&&stepV)stepV(1);else if(e.key==='ArrowLeft'&&stepV)stepV(-1)}});
 
 /* hash routing */
 const route=()=>{const m=location.hash.match(/^#\/([a-z]+)$/);if(m){const i=PJ.findIndex(p=>p.k===m[1]);if(i>=0)openCase(i,false)}};
