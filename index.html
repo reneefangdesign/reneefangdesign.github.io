@@ -53,18 +53,21 @@ h1 em{font-style:normal;color:var(--acc)}
 .htop{position:absolute;top:18px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);text-transform:uppercase;pointer-events:none}
 @media (max-width:600px){.readout .r2{display:none}#hero{height:88vh}}
 
-.hgrid{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding:24px var(--pad);pointer-events:none}
+.hgrid{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,64px);align-items:center;padding:24px var(--pad);pointer-events:none}
 .hgrid>*{pointer-events:auto}
-#roll{width:100%;max-width:720px;justify-self:end}
-#stage{position:relative;width:100%;aspect-ratio:1.42/1}
-#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#stage .arc{fill:none;stroke:var(--line);stroke-width:.3;stroke-linecap:round}
-#stage .arc.hi{stroke:var(--acc);stroke-width:.45;stroke-dasharray:100;stroke-dashoffset:100}
-.rc{position:absolute;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.10);padding:9px 10px 10px;text-align:left;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.rc header{display:flex;justify-content:space-between;font:500 11px var(--mono);margin-bottom:7px}.rc header small{color:var(--acc);font-size:11px;margin-right:4px}.rc .arr{color:var(--acc)}
-.rc .im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:4px}
-.rc img{max-width:100%;max-height:100%;width:auto;height:auto}
-.ra{left:3%;top:2%;width:35%;height:38%;--t:rotate(-4deg)}.rb{left:0;top:50%;width:38%;height:36%;--t:rotate(3deg)}.rcc{left:43%;top:14%;width:57%;height:66%;--t:rotate(0deg)}
+#roll{width:100%;max-width:1040px;justify-self:end}
+#hero h1{font-size:clamp(34px,4vw,62px)}
+#stage{position:relative;width:100%;aspect-ratio:1.78/1;max-height:calc(min(86vh,780px) - 110px)}
+@media (max-width:900px){#stage{max-height:none}}
+@media (max-width:600px){#stage{aspect-ratio:4/5}}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .4s}#stage svg.out{opacity:0}
+#stage .arc{fill:none;stroke:var(--line);stroke-width:1.2;stroke-linecap:round}
+#stage .arc.hi{stroke:var(--acc);stroke-width:1.8;stroke-dasharray:100;stroke-dashoffset:100}
+.rc{position:absolute;left:0;top:0;width:30%;height:30%;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.10);padding:9px 10px 10px;text-align:left;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.rc header{flex:none;display:flex;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden;font:500 11px/14px var(--mono);margin-bottom:7px}.rc header small{color:var(--acc);font-size:11px;margin-right:4px}.rc .arr{color:var(--acc)}
+.rc .im{flex:1;min-height:0;display:block;overflow:hidden;border-radius:4px;background:var(--bg2)}
+.rc img{width:100%;height:100%;object-fit:cover}
+.rc[data-slot=a]{--t:rotate(-2deg)}.rc[data-slot=b]{--t:rotate(1.5deg)}.rc[data-slot=c]{--t:rotate(0deg)}
 .rc{transform:var(--t)}.rc.out{opacity:0;transform:var(--t) translateY(14px) scale(.97)}
 .rc:hover{box-shadow:0 24px 60px rgba(0,0,0,.18);transform:var(--t) translateY(-4px);z-index:3}
 .rbar{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:500 12px var(--mono)}
@@ -249,10 +252,10 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
   </div>
   <div id="roll" aria-label="Rolling projects">
    <div id="stage">
-    <svg viewBox="0 0 142 100" aria-hidden="true"><path class="arc" d="M37 20 C57 -4 119 -6 131 20"/><path class="arc hi" id="arcHi" pathLength="100" d="M37 20 C57 -4 119 -6 131 20"/><path class="arc" d="M31 60 C31 52 34 48 37 44"/><path class="arc" d="M57 86 C74 96 99 92 108 80"/></svg>
-    <button class="rc ra" data-slot="a"><header><span><small>01</small> study</span><span class="arr">↗</span></header><span class="im"><img alt=""></span></button>
-    <button class="rc rb" data-slot="b"><header><span><small>02</small> develop</span><span class="arr">↗</span></header><span class="im"><img alt=""></span></button>
-    <button class="rc rcc" data-slot="c"><header><span><small>03</small> resolve</span><span class="arr">↗</span></header><span class="im"><img alt=""></span></button>
+    <svg id="rsvg" aria-hidden="true"><path class="arc" id="arcA"/><path class="arc" id="arcB"/><path class="arc" id="arcC"/><path class="arc hi" id="arcHi" pathLength="100"/></svg>
+    <button class="rc" data-slot="a"><header><span><small>01</small> study</span><span class="arr">↗</span></header><span class="im"><img alt=""></span></button>
+    <button class="rc" data-slot="b"><header><span><small>02</small> develop</span><span class="arr">↗</span></header><span class="im"><img alt=""></span></button>
+    <button class="rc" data-slot="c"><header><span><small>03</small> resolve</span><span class="arr">↗</span></header><span class="im"><img alt=""></span></button>
    </div>
    <div class="rbar"><button class="rt" id="rtitle"></button><span class="rctl"><button id="rprev" aria-label="Previous project">←</button><button id="rpause" aria-label="Pause">❚❚</button><button id="rnext" aria-label="Next project">→</button></span></div>
   </div>
@@ -315,6 +318,7 @@ const GAL={"bloom":[["bloom-01.jpg",1600,529],["bloom-02.jpg",978,273],["bloom-0
 const SPR={"bloom":[["bloom-01.jpg",2400,1553],["bloom-02.jpg",2400,1553],["bloom-03.jpg",2400,1553],["bloom-04.jpg",2400,1553],["bloom-05.jpg",2400,1553]],"anemo":[["anemo-01.jpg",2400,1553],["anemo-02.jpg",2400,1553],["anemo-03.jpg",2400,1553],["anemo-04.jpg",2400,1553],["anemo-05.jpg",2400,1553]],"terra":[["terra-01.jpg",2400,1553],["terra-02.jpg",2400,1553],["terra-03.jpg",2400,1553],["terra-04.jpg",2400,1553],["terra-05.jpg",2400,1553]],"chinook":[["chinook-01.jpg",2400,1553],["chinook-02.jpg",2400,1553],["chinook-03.jpg",2400,1553],["chinook-04.jpg",2400,1553]],"cover":[["cover-01.jpg",2400,1553]],"wm":[["wm-01.jpg",2400,1553]],"kpmb":[["kpmb-01.jpg",2400,1553]],"preston":[["preston-01.jpg",2400,1553],["preston-02.jpg",2400,1553],["preston-03.jpg",2400,1553],["preston-04.jpg",2400,1553]],"invalides":[["invalides-01.jpg",2400,1553],["invalides-02.jpg",2400,1553]],"seams":[["seams-01.jpg",2400,1553],["seams-02.jpg",2400,1553],["seams-03.jpg",2400,1553],["seams-04.jpg",2400,1553]]};
 const HI=new Set(["sketch-06.jpg","sketch-01.jpg","sketch-11.jpg","sketch-31.jpg","sketch-21.jpg","sketch-16.jpg","sketch-26.jpg","sketch-09.jpg","sketch-04.jpg","sketch-14.jpg","sketch-34.jpg","sketch-24.jpg","sketch-19.jpg","sketch-29.jpg","sketch-07.jpg","sketch-02.jpg","sketch-12.jpg","sketch-32.jpg","sketch-22.jpg","sketch-17.jpg","sketch-27.jpg","sketch-10.jpg","sketch-05.jpg","sketch-15.jpg","sketch-35.jpg","sketch-25.jpg","sketch-20.jpg","sketch-30.jpg","sketch-08.jpg","sketch-03.jpg","sketch-13.jpg","sketch-33.jpg","sketch-23.jpg","sketch-18.jpg","sketch-28.jpg","quiet-01.jpg","quiet-02.jpg","quiet-03.jpg","organic-01.jpg","organic-02.jpg","organic-03.jpg","archst-02.jpg","archst-03.jpg"]);
 const COV={"bloom":[["bloom.jpg",2000,1278,900]],"anemo":[["anemo.jpg",2000,662,900]],"chinook":[["chinook.jpg",2000,1453,900]],"seams":[["seams.jpg",2000,1543,900]],"terra":[["terra.jpg",2000,1494,900]],"preston":[["preston.jpg",2000,1125,900]],"cover":[["cover.jpg",2000,1125,900]],"wm":[["wm.jpg",2000,1460,900]],"kpmb":[["kpmb-1.jpg",636,1200,297],["kpmb-2.jpg",1293,1200,603],["kpmb-3.jpg",857,1200,400]],"invalides":[["invalides.jpg",2000,2650,900]],"sketch":[["sketch.jpg",2000,1333,900]],"quiet":[["quiet-1.jpg",800,1200,373],["quiet-2.jpg",802,1200,374],["quiet-3.jpg",788,1200,368]],"organic":[["organic-1.jpg",934,1200,436],["organic-2.jpg",901,1200,420],["organic-3.jpg",1168,1200,545]],"archst":[["archst-1.jpg",1073,1200,501],["archst-2.jpg",850,1200,397],["archst-3.jpg",1626,1200,759]]};
+const ROLLI={"bloom":[["bloom-a.jpg",1600,1043,800],["bloom-b.jpg",1600,705,800],["bloom-c.jpg",1600,1022,800]],"anemo":[["anemo-a.jpg",972,1600,486],["anemo-b.jpg",1600,1467,800],["anemo-c.jpg",1600,1043,800]],"chinook":[["chinook-a.jpg",1600,1163,800],["chinook-b.jpg",1600,942,800],["chinook-c.jpg",1600,1162,800]],"seams":[["seams-a.jpg",1600,949,800],["seams-b.jpg",1600,1235,800],["seams-c.jpg",1600,1235,800]],"terra":[["terra-a.jpg",1600,1073,800],["terra-b.jpg",1600,1167,800],["terra-c.jpg",1600,1195,800]],"preston":[["preston-a.jpg",1600,1153,800],["preston-b.jpg",1600,728,800],["preston-c.jpg",1600,900,800]]};
 const PJ=[
  {k:"bloom",t:"BLOOMfontein",cat:"Research",yr:2023,cover:1,
   one:"Maple veneer shingles that curl open with humidity and close as it dries, with no power, for an orchid research greenhouse.",
@@ -665,19 +669,47 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintKick);
 /* keyboard hint: Ctrl K on Windows and Linux, ⌘K on Mac */
 (()=>{const mac=/Mac|iPhone|iPad|iPod/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent);$$('.kk').forEach(e=>e.textContent=mac?'⌘K':'Ctrl K')})();
 
-/* rolling projects: three cards (study, develop, resolve) that roll from one project to the next */
-(()=>{const ROLL=[["bloom",12,20,1],["anemo",11,14,1],["chinook",7,8,1],["seams",7,4,1],["terra",8,25,1],["preston",5,14,1]];
- const DUR=4600,cards={a:$('.ra'),b:$('.rb'),c:$('.rcc')},arc=$('#arcHi'),ttl=$('#rtitle'),pb=$('#rpause');let k=0,playing=!still,timer=0;
- const P=i=>PJ.find(p=>p.k===ROLL[i][0]);
- const srcs=i=>{const p=P(i),r=ROLL[i];return{a:SRC(p.imgs[r[1]-1][0]),b:SRC(p.imgs[r[2]-1][0]),c:SRC(p.imgs[r[3]-1][0])}};
- const pre=i=>Object.values(srcs(i)).forEach(s=>{const im=new Image();im.src=s});
+/* rolling projects: three cards (study, develop, resolve) that roll from one project to the next.
+   Each card is sized to its image and the three are packed like a justified collage,
+   so every image fills its card and nothing is cropped. */
+(()=>{const ORDER=['bloom','anemo','chinook','seams','terra','preston'].filter(x=>ROLLI[x]);
+ const DUR=4600,stage=$('#stage'),svg=$('#rsvg'),cards={a:$('.rc[data-slot=a]'),b:$('.rc[data-slot=b]'),c:$('.rc[data-slot=c]')},arc=$('#arcHi'),ttl=$('#rtitle'),pb=$('#rpause');
+ let k=0,playing=!still,timer=0,cur=null;
+ const P=i=>PJ.find(p=>p.k===ORDER[i]);
+ const TREES=[['r',['c','a','b'],'c'],['r','a',['c','b','c']],['c',['r','a','b'],'c'],['c','a',['r','b','c']],['r','a','b','c']];
+ const lin=(t,ar,ch,g)=>{if(typeof t==='string'){const r=ar[t];return{A:1/r,B:ch.y-ch.x/r}}
+  const ks=t.slice(1).map(x=>lin(x,ar,ch,g)),n=ks.length;
+  if(t[0]==='c')return{A:ks.reduce((s,x)=>s+x.A,0),B:ks.reduce((s,x)=>s+x.B,0)+g*(n-1)};
+  const S=ks.reduce((s,x)=>s+1/x.A,0),T=ks.reduce((s,x)=>s+x.B/x.A,0);return{A:1/S,B:(T-g*(n-1))/S}};
+ const put=(t,x,y,w,ar,ch,g,o)=>{const m=lin(t,ar,ch,g),h=m.A*w+m.B;if(typeof t==='string'){o[t]={x,y,w,h};return h}
+  if(t[0]==='c'){let yy=y;t.slice(1).forEach(q=>{yy+=put(q,x,yy,w,ar,ch,g,o)+g})}
+  else{let xx=x;t.slice(1).forEach(q=>{const mq=lin(q,ar,ch,g),wq=(h-mq.B)/mq.A;put(q,xx,y,wq,ar,ch,g,o);xx+=wq+g})}return h};
+ const chrome=()=>{const c=cards.a,s=getComputedStyle(c),hd=c.querySelector('header'),n=v=>parseFloat(v)||0;
+  return{x:n(s.paddingLeft)+n(s.paddingRight)+n(s.borderLeftWidth)+n(s.borderRightWidth),y:n(s.paddingTop)+n(s.paddingBottom)+n(s.borderTopWidth)+n(s.borderBottomWidth)+hd.offsetHeight+n(getComputedStyle(hd).marginBottom)}};
+ const solve=i=>{const W0=stage.clientWidth,H0=stage.clientHeight,ch=chrome(),g=Math.max(10,Math.round(W0*.024)),R=ROLLI[ORDER[i]],ar={a:R[0][1]/R[0][2],b:R[1][1]/R[1][2],c:R[2][1]/R[2][2]};let best=null;
+  TREES.forEach((t,ti)=>{const m=lin(t,ar,ch,g);let W=W0,H=m.A*W0+m.B;if(H>H0){W=(H0-m.B)/m.A;H=H0}if(W<=0)return;const o={};put(t,0,0,W,ar,ch,g,o);
+   let area=0,mn=1e9,big=1;for(const s in o){const iw=o[s].w-ch.x,ih=o[s].h-ch.y;area+=iw*ih*(s==='c'?2:1);mn=Math.min(mn,iw,ih*1.6);if(s!=='c'&&o[s].w*o[s].h>o.c.w*o.c.h)big=0}
+   if(mn<Math.max(64,W0*.13))area*=.2;if(!big)area*=.5;if(ti===0)area*=1.12;if(!best||area>best.area)best={o,W,H,area}});
+  const dx=(W0-best.W)/2,dy=(H0-best.H)/2;for(const s in best.o){best.o[s].x+=dx;best.o[s].y+=dy}return best.o};
+ const pick=(i,s,w)=>{const r=ROLLI[ORDER[i]]['abc'.indexOf(s)];return(w*(devicePixelRatio||1)>r[3]*1.1?'img/r/':'img/r/s/')+r[0]};
+ const geo=(c,o)=>{c.style.left=o.x+'px';c.style.top=o.y+'px';c.style.width=o.w+'px';c.style.height=o.h+'px'};
+ const arcs=o=>{svg.setAttribute('viewBox',`0 0 ${stage.clientWidth} ${stage.clientHeight}`);
+  const ctr={x:0,y:0};['a','b','c'].forEach(s=>{ctr.x+=(o[s].x+o[s].w/2)/3;ctr.y+=(o[s].y+o[s].h/2)/3});
+  const path=(A,B)=>{const pc={x:A.x+A.w/2,y:A.y+A.h/2},qc={x:B.x+B.w/2,y:B.y+B.h/2};let nx=(pc.x+qc.x)/2-ctr.x,ny=(pc.y+qc.y)/2-ctr.y,L=Math.hypot(nx,ny);if(L<1){nx=0;ny=-1;L=1}nx/=L;ny/=L;
+   const edge=(R,c)=>{const tx=Math.abs(nx)>1e-6?Math.abs(((nx>0?R.x+R.w:R.x)-c.x)/nx):1e9,ty=Math.abs(ny)>1e-6?Math.abs(((ny>0?R.y+R.h:R.y)-c.y)/ny):1e9,t=Math.min(tx,ty)+6;return{x:c.x+nx*t,y:c.y+ny*t}};
+   const p=edge(A,pc),q=edge(B,qc),kk=Math.min(44,Math.hypot(q.x-p.x,q.y-p.y)*.2+12),f=v=>v.toFixed(1);
+   return `M${f(p.x)} ${f(p.y)} C${f(p.x+nx*kk)} ${f(p.y+ny*kk)} ${f(q.x+nx*kk)} ${f(q.y+ny*kk)} ${f(q.x)} ${f(q.y)}`};
+  $('#arcA').setAttribute('d',path(o.a,o.b));$('#arcB').setAttribute('d',path(o.b,o.c));const dd=path(o.a,o.c);$('#arcC').setAttribute('d',dd);arc.setAttribute('d',dd)};
+ const pre=i=>{const o=solve(i);['a','b','c'].forEach(s=>{const im=new Image();im.src=pick(i,s,o[s].w)})};
  const runArc=()=>{arc.style.transition='none';arc.style.strokeDashoffset='100';if(!playing)return;void arc.getBoundingClientRect();arc.style.transition=`stroke-dashoffset ${DUR}ms linear`;arc.style.strokeDashoffset='0'};
- const fill=first=>{const p=P(k),s=srcs(k);['a','b','c'].forEach((n,ix)=>{const c=cards[n],im=c.querySelector('img');c.dataset.p=p.i;c.setAttribute('aria-label','Open '+p.t);
-   const set=()=>{im.onload=()=>c.classList.remove('out');im.src=s[n];if(im.complete)c.classList.remove('out')};
-   if(first||still){set()}else{setTimeout(()=>c.classList.add('out'),ix*90);setTimeout(set,480+ix*90)}});
-  ttl.innerHTML=`<b>${p.n}</b>${esc(p.t)} ↗`;ttl.dataset.p=p.i;pre((k+1)%ROLL.length)};
+ const fill=first=>{const p=P(k),o=solve(k),kk=k;cur=o;
+  ['a','b','c'].forEach((s,ix)=>{const c=cards[s],im=c.querySelector('img'),r=ROLLI[p.k][ix];c.dataset.p=p.i;c.setAttribute('aria-label','Open '+p.t);
+   const set=()=>{if(kk!==k)return;geo(c,o[s]);im.width=r[1];im.height=r[2];im.onload=()=>c.classList.remove('out');im.src=pick(kk,s,o[s].w);if(im.complete)c.classList.remove('out');if(s==='c'){arcs(o);svg.classList.remove('out')}};
+   if(first||still){set()}else{if(!ix)svg.classList.add('out');setTimeout(()=>c.classList.add('out'),ix*90);setTimeout(set,480+ix*90)}});
+  ttl.innerHTML=`<b>${p.n}</b>${esc(p.t)} ↗`;ttl.dataset.p=p.i;setTimeout(()=>pre((k+1)%ORDER.length),900)};
+ new ResizeObserver(()=>{if(!cur)return;const o=solve(k);cur=o;['a','b','c'].forEach(s=>geo(cards[s],o[s]));arcs(o)}).observe(stage);
  const sched=()=>{clearTimeout(timer);runArc();if(playing)timer=setTimeout(()=>{if(document.hidden){sched();return}go(1)},DUR)};
- const go=d=>{k=(k+d+ROLL.length)%ROLL.length;fill(false);sched()};
+ const go=d=>{k=(k+d+ORDER.length)%ORDER.length;fill(false);sched()};
  fill(true);sched();
  $('#rnext').onclick=e=>{e.stopPropagation();go(1)};$('#rprev').onclick=e=>{e.stopPropagation();go(-1)};
  pb.onclick=e=>{e.stopPropagation();playing=!playing;pb.textContent=playing?'❚❚':'▶';pb.setAttribute('aria-label',playing?'Pause':'Play');sched()};
