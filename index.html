@@ -3,9 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renee Fang · Computational design and design engineering</title>
-<meta name="description" content="Renee Fang designs, prototypes and tests physical systems: climate-responsive façades, generated structures, bridges, buildings and drawings.">
+<title>Renee Fang · Architecture, computational design and design engineering</title>
+<meta name="description" content="Renee Fang is an architectural designer and M.Arch candidate at the University of Toronto who designs, prototypes and tests physical systems: climate-responsive façades, generated structures, bridges, buildings and drawings.">
 <meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://reneefangdesign.github.io/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renee Fang">
+<meta property="og:title" content="Renee Fang · Architecture, computational design and design engineering">
+<meta property="og:description" content="Architectural designer and M.Arch candidate at the University of Toronto. Climate-responsive façades, generated structures, bridges, buildings and drawings.">
+<meta property="og:url" content="https://reneefangdesign.github.io/">
+<meta property="og:image" content="https://reneefangdesign.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Renee Fang: BLOOMfontein study, model and render">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Renee Fang","url":"https://reneefangdesign.github.io/","email":"mailto:reneefang84@outlook.com","jobTitle":"Architectural designer","description":"Architectural designer and M.Arch candidate at the University of Toronto. Climate-responsive façades, generated structures, bridges, buildings and drawings.","sameAs":["https://www.linkedin.com/in/reneefang/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Waterloo"},"affiliation":{"@type":"CollegeOrUniversity","name":"University of Toronto, Daniels Faculty"},"address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},"knowsAbout":["Architecture","Computational design","Design engineering","Parametric design","Digital fabrication"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -229,14 +246,30 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 .rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--fg);color:var(--bg);font:12px var(--mono);padding:10px 14px;border-radius:6px;z-index:95;transition:transform .3s}
 #toast.on{transform:translateX(-50%)}
+
+/* overnight additions */
+.cbody h4.lh{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin:4px 0 14px}
+.vmain{touch-action:pan-y}
+.cbi{display:flex;justify-content:space-between;align-items:center}
+.cbi .clink{font:500 12px var(--mono);color:var(--mute);padding:4px 0}.cbi .clink:hover,.cbi .back:hover{color:var(--fg)}
+.dl{display:inline-block;margin-left:12px;color:var(--acc);font:500 12px var(--mono);text-transform:uppercase;text-decoration:none}.dl:hover{text-decoration:underline}
+.clinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+#mbtn{display:none}
+@media (max-width:600px){.cmeta{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:14px 16px}.cmeta .w{grid-column:1/-1}}
+#contact h2 a{overflow-wrap:anywhere}
+@media (max-width:600px){#contact h2 a{font-size:7.6vw}}
+@media (max-width:820px){#mbtn{display:flex}
+ .bar.mo .nav{display:flex;position:absolute;top:calc(100% + 6px);right:var(--pad);flex-direction:column;gap:0;min-width:170px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 44px rgba(0,0,0,.14)}
+ .bar.mo .nav a{padding:11px 12px;font-size:13px;color:var(--fg);border-radius:6px}.bar.mo .nav a:hover{background:var(--bg2)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
 <header class="bar">
  <a class="logo" href="#top" aria-label="Renee Fang, home">RF<i>/</i>26</a>
- <nav class="nav" aria-label="Sections"><a href="#work" data-s="work">Work</a><a href="#map" data-s="map">Map</a><a href="#art" data-s="art">Art</a><a href="#cv" data-s="cv">CV</a><a href="#contact" data-s="contact">Contact</a></nav>
+ <nav class="nav" id="snav" aria-label="Sections"><a href="#work" data-s="work">Work</a><a href="#map" data-s="map">Map</a><a href="#art" data-s="art">Art</a><a href="#cv" data-s="cv">CV</a><a href="#contact" data-s="contact">Contact</a></nav>
  <button class="tb k1" id="kbtn" aria-label="Open command menu"><span>Search</span></button>
+ <button class="tb" id="mbtn" aria-expanded="false" aria-controls="snav">Menu</button>
  <button class="tb" id="theme" aria-label="Switch light or dark">◐</button>
 </header>
 
@@ -248,7 +281,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
    <p class="prompt"><span id="typed"></span><span class="cur"></span></p>
    <h1>I design, prototype and <em>test</em> physical systems.</h1>
    <p class="hsub">Architectural designer and M.Arch candidate at the University of Toronto, working where architecture meets computational design and design engineering.</p>
-   <div class="cta"><a class="btn p" href="#work">View work ↓</a><a class="btn" href="mailto:reneefang84@outlook.com">Email me</a></div>
+   <div class="cta"><a class="btn p" href="#work">View work ↓</a><a class="btn" href="mailto:reneefang84@outlook.com">Email me</a><a class="btn" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
   </div>
   <div id="roll" aria-label="Rolling projects">
    <div id="stage">
@@ -283,7 +316,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 </section>
 
 <section class="s" id="cv" aria-labelledby="h-cv">
- <div class="sh"><div><span class="k">04 / CV</span><h2 id="h-cv">Experience</h2><p class="lede">Click a row for details.</p></div></div>
+ <div class="sh"><div><span class="k">04 / CV</span><h2 id="h-cv">Experience</h2><p class="lede">Click a row for details.<a class="dl" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a></p></div></div>
  <div class="tl" id="tl"></div>
  <div class="cols">
   <div><h3>Awards</h3><ul id="aw"></ul></div>
@@ -296,12 +329,13 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
  <span class="k">05 / Contact</span>
  <h2 id="h-c">Let's build something.<br><a href="mailto:reneefang84@outlook.com">reneefang84@outlook.com</a></h2>
  <p class="lede">Looking for a Summer 2027 internship in design engineering.</p>
+ <div class="clinks"><a class="btn" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/reneefang/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </section>
 </main>
 <footer class="foot"><span>© 2026 Renee Fang</span><span>Toronto, ON</span></footer>
 
 <div id="case" role="dialog" aria-modal="true" aria-labelledby="ctitle" aria-hidden="true">
- <div class="cbar"><div class="cbi"><button class="back" id="cclose" aria-label="Back to all work">← All work</button></div></div>
+ <div class="cbar"><div class="cbi"><button class="back" id="cclose" aria-label="Back to all work">← All work</button><button class="clink" id="clink">Copy link</button></div></div>
  <div id="cin"></div>
 </div>
 
@@ -326,7 +360,7 @@ const PJ=[
   meta:[["Course","ARCH 393, University of Waterloo"],["Site","Bloemfontein, South Africa"],["Date","Sep – Dec 2023"],["Team","Andrew McDonald, Liam Engel"],["Instructor","David Correa"],["Role","Design, material research, digital modelling, visualization, prototyping"],["Tools","Rhino, Enscape, Photoshop, Illustrator, laser cutter, 3D printing"]],
   stats:[["70%","humidity to open"],["146 min","to open"],["337 min","to close"]],
   txt:["Bloemfontein has frequent power outages, and orchids need steady humidity and airflow. BLOOMfontein is a greenhouse envelope that regulates itself: shingles of maple veneer, planed to 1.4 mm and laminated with fibreglass, curl open as humidity rises and relax closed as it dries.","We started from biology, studying how milkweed pods, turkey tail mushrooms and pinecones curl as they take on and lose water, then tested veneer bilayers and cell patterns until the wood moved the way we needed.","Each unit is a 3D-printed clip holding a TPU notch and a laminated wood actuator, which clips onto the structure without fasteners. The elastic coupling amplifies the bilayer's motion, so the shingle responds faster and through a larger range than the wood alone."],
-  li:["Peer-reviewed paper: Elastic Kinetic Coupling for Hygroscopic Amplification in Climate Responsive Ventilation Shingle (Taylor & Francis / CRC Press), presented at ICSA 2025 in Antwerp","OAA Design Excellence in Sustainability Scholarship 2024 and Architecture Student Experience Award 2025","Exhibited at Riverside Projects Review 2025"],
+  lh:"Recognition",li:["Peer-reviewed paper: Elastic Kinetic Coupling for Hygroscopic Amplification in Climate Responsive Ventilation Shingle (Taylor & Francis / CRC Press), presented at ICSA 2025 in Antwerp","OAA Design Excellence in Sustainability Scholarship 2024 and Architecture Student Experience Award 2025","Exhibited at Riverside Projects Review 2025"],
   tags:[0,1,2,3,6]},
  {k:"anemo",t:"Anemotropic",cat:"Independent",yr:2026,cover:1,
   one:"A bamboo wind pump for Kaiping's paddy-and-pond farms that pumps in ordinary wind and kneels to the ground before a typhoon.",
@@ -334,7 +368,7 @@ const PJ=[
   meta:[["Type","Independent design engineering project"],["Site","Kaiping, Guangdong (representative composite)"],["Date","Nov 2026"],["Role","Concept, parametric and computational design, digital modelling, engineering estimates, visualization"],["Credit","Generator code, model and drawings developed with Claude from my brief and direction"],["Tools","Rhino 8, Python, Illustrator"]],
   stats:[["92","unique nodes"],["≈51 m³","water per day (est.)"],["24×","less overturning load kneeling"]],
   txt:["My family farmed rice in Kaiping, where fortified diaolou towers were built to resist floods, bandits and storms. A tall wind pump there cannot resist in the same way: typhoons tear down tall, fixed structures. Anemotropic inverts the tower. It stands to pump, furls its rotor in strong wind, and kneels before a storm, and the fish ponds become its battery.","The only drawn input is a line skeleton of the mast. A Python generator grows every joint, bamboo culm, rotor blade and anchor from one parameter set, poses the machine in seven deployment states, explodes it, and drives first-order engineering estimates. Change the rotor or the twist of the mast and every node and drawing regenerates."],
-  li:["Engineering figures are estimates for comparing options, not a validated design","Next: a 1:10 working prototype with 3D-printed nodes, joint analysis, and field wind data with my family"],
+  lh:"Status and next steps",li:["Engineering figures are estimates for comparing options, not a validated design","Next: a 1:10 working prototype with 3D-printed nodes, joint analysis, and field wind data with my family"],
   tags:[1,0,2,4]},
  {k:"chinook",t:"Chinook Crossing",cat:"Studio",yr:2023,cover:1,
   one:"A weathering steel pedestrian bridge over the Fraser River, with a fin-shaped viewing platform slung beneath the deck.",
@@ -349,21 +383,21 @@ const PJ=[
   sub:"Heritage adaptive reuse and civic space",
   meta:[["Course","ARCH 493, University of Waterloo"],["Site","Cambridge, Ontario"],["Date","May – Jul 2025"],["Team","Abeer Ali"],["Instructor","Jaliya Fonseka"],["Role","Design development, digital and physical 3D modelling, technical systems resolution, diagramming"],["Tools","Rhino, Revit, D5, Photoshop, Illustrator"]],
   txt:["How can fabric reconnect a community with its history, its market and its civic identity? The project takes the qualities of fabric, its ability to fold, bind and connect, as a way to join old and new layers of the city. Lines of tension define the massing, and the points where they converge become the main routes through the building.","The market is extended rather than erased. Courtyards, covered walkways and perforated, fabric-like screens let light and air through, a passive strategy pairs cross-ventilation with stack-driven airflow, and a hempcrete envelope and layered drainage handle climate and water."],
-  li:["Passive ventilation, hempcrete envelope, slatted shading and water management","Includes a 1:5 wall-to-floor envelope detail and sectional and site models"],
+  lh:"Systems and details",li:["Passive ventilation, hempcrete envelope, slatted shading and water management","Includes a 1:5 wall-to-floor envelope detail and sectional and site models"],
   tags:[5,2,7]},
  {k:"terra",t:"[terra] forma",cat:"Studio",yr:2024,cover:1,
   one:"A former slaughterhouse in Testaccio, Rome, reshaped into a civic landscape that reconnects the neighbourhood with the Tiber.",
   sub:"Urban adaptive reuse and expansion",
   meta:[["Course","ARCH 492, University of Waterloo Rome Program"],["Site","Ex-Mattatoio, Testaccio, Rome"],["Date","Sep – Nov 2024"],["Team","Audrey Chen, Kailing Mai"],["Instructor","Beatrice Bruscoli"],["Role","Design, digital and physical modelling, visualization and rendering, diagrams"],["Tools","Rhino, Enscape, Photoshop, Illustrator"]],
   txt:["The name means \"formed by the land\". The proposal extends the Mattatoio's historic axes toward the river and weaves courtyards, gardens and covered passages into one public ground, in three zones that run from public to private: community and showcase, recreation and education, creativity and growth.","We began by modelling the site in local clay and sketching its slopes and textures, then carried those studies into the digital model. The drawings follow the site through a day, from a morning farmers' market to an evening outdoor cinema."],
-  li:["Exhibited at ROMA XLV, Cambridge and Toronto, 2024"],
+  lh:"Exhibited",li:["Exhibited at ROMA XLV, Cambridge and Toronto, 2024"],
   tags:[5,7]},
  {k:"preston",t:"Preston Pathways",cat:"Studio",yr:2023,cover:1,
   one:"Transit-oriented housing on the ION line that helps new immigrants settle, with work, school and gardens built into the ground floor.",
   sub:"Transit-oriented housing",
   meta:[["Course","ARCH 392, University of Waterloo"],["Site","Preston, Ontario"],["Date","Jan – Apr 2023"],["Team","Andrew McDonald"],["Instructor","David Fortin"],["Role","Design development, digital modelling, visualization, physical model making, landscape design"],["Tools","Rhino, Lumion, Photoshop, Illustrator, laser cutter"]],
   txt:["How can architecture promote equity and inclusion for new immigrants while building a self-sustaining community and cutting long commutes? Education centres, jobs and recreation sit on the lower floors, next to regional transit, and river-connected gardens work as productive landscapes.","Buildings are oriented to follow the sun, and the landscape manages flood risk as a layered drainage system. Cohousing, communal and multi-generational units keep housing affordable and social. The physical model combines laser-cut cork, hardboard, basswood, millboard and acetate."],
-  li:["Exhibited at Riverside Projects Review 2023 and the Commuting Communities Exhibition 2023"],
+  lh:"Exhibited",li:["Exhibited at Riverside Projects Review 2023 and the Commuting Communities Exhibition 2023"],
   tags:[7,2]},
  {k:"cover",t:"Cover",cat:"Professional",yr:2023,cover:2,
   one:"Prefabricated backyard homes built with automotive and aerospace methods.",
@@ -511,6 +545,11 @@ $('#pub').innerHTML=PUB.map(a=>`<li><span class="y">${a[0]}</span><span><a href=
 $('#exh').innerHTML=EXH.map(a=>`<li><span class="y">${a[0]}</span><a href="#" data-p="${PJ.findIndex(p=>p.k===a[2])}">${esc(a[1])}</a></li>`).join('');
 $('#sk').innerHTML=SK.map(a=>`<li><span><b>${esc(a[0])}</b><br>${esc(a[1])}</span></li>`).join('');
 
+/* ---------- layers: whatever sits behind the open dialog is made inert ---------- */
+function modal(){const top=['#pal','#lb','#case'].map(s=>document.querySelector(s)).find(e=>e&&e.classList.contains('on'))||null;
+ ['.skip','.bar','main','.foot','#case','#lb','#pal'].forEach(s=>{const e=document.querySelector(s);if(e)e.inert=!!top&&e!==top})}
+const T0=document.title;
+
 /* ---------- project page ---------- */
 const cs=$('#case'),cin=$('#cin');let cur=-1,lastFocus=null,stepV=null;
 function openCase(i,push=true){const p=PJ[i];if(!p)return;if(cur<0)lastFocus=document.activeElement;cur=i;
@@ -519,16 +558,16 @@ function openCase(i,push=true){const p=PJ[i];if(!p)return;if(cur<0)lastFocus=doc
   <div class="crow"><span>${esc(p.cat)}</span><span>${p.yr}</span></div>
   <h2 id="ctitle">${esc(p.t)}<i>.</i></h2>
   <p class="one">${esc(p.one)}</p>
-  <dl class="cmeta">${p.meta.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
+  <dl class="cmeta">${p.meta.map(m=>`<div${m[1].length>30?' class="w"':''}><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>
   ${S?`<div class="vw"><button class="vmain" id="vmain" aria-label="Enlarge this spread"><img id="vimg" alt="${esc(p.t)}, portfolio spread" width="${S[0][1]}" height="${S[0][2]}"><span class="vz" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M11 8v6M8 11h6"/></svg></span></button>
    ${S.length>1?`<div class="vth"><button class="va" id="vprev" aria-label="Previous spread">←</button><span class="vts" id="vts">${S.map((s,j)=>`<button data-j="${j}" aria-label="Spread ${j+1}"><img src="img/s/t/${s[0]}" alt="" loading="lazy"></button>`).join('')}</span><button class="va" id="vnext" aria-label="Next spread">→</button></div>`:''}</div>`
     :`<div class="cgal" id="cgal"></div>`}
   ${p.stats?`<div class="cstats">${p.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}
-  <div class="cbody"><div>${p.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div><div>${p.li?`<ul>${p.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>
+  <div class="cbody"><div>${p.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div><div>${p.li?`<h4 class="lh">${esc(p.lh||'Highlights')}</h4><ul>${p.li.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>
   <h3 class="xm">Explore more</h3>
   <div class="cards" id="xmore"></div>
   <div class="cfoot"><a href="mailto:reneefang84@outlook.com">Email</a><span>© 2026</span></div></div>`;
- cs.classList.add('on');cs.setAttribute('aria-hidden','false');cs.scrollTop=0;document.body.style.overflow='hidden';
+ cs.classList.add('on');cs.setAttribute('aria-hidden','false');modal();document.title=p.t+' · Renee Fang';cs.scrollTop=0;document.body.style.overflow='hidden';
  GALS.forEach((g,ix)=>{if(g.case)GALS[ix]={el:document.createElement('div'),items:[],w:1}});
  stepV=null;
  cardLay($('#xmore'),more,[[0,1,2]]);
@@ -536,26 +575,27 @@ function openCase(i,push=true){const p=PJ[i];if(!p)return;if(cur<0)lastFocus=doc
   const show=j=>{vi=(j+S.length)%S.length;im.style.opacity=.3;im.onload=()=>im.style.opacity=1;im.src='img/s/'+S[vi][0];
    $$('#vts button').forEach((x,n)=>x.classList.toggle('on',n===vi));if(S[vi+1])new Image().src='img/s/'+S[vi+1][0]};
   show(0);stepV=n=>show(vi+n);
-  $('#vmain').onclick=()=>openLB(G,vi);
+  const vm=$('#vmain');let vx=null,vs=false;vm.addEventListener('pointerdown',e=>{vx=e.clientX;vs=false});vm.addEventListener('pointerup',e=>{if(vx==null)return;const dd=e.clientX-vx;vx=null;if(Math.abs(dd)>40&&S.length>1){vs=true;show(vi+(dd<0?1:-1))}});vm.onclick=()=>{if(vs){vs=false;return}openLB(G,vi)};
   if(S.length>1){$('#vprev').onclick=()=>show(vi-1);$('#vnext').onclick=()=>show(vi+1);$('#vts').onclick=e=>{const t=e.target.closest('[data-j]');if(t)show(+t.dataset.j)}}
  }else{const g=jgal($('#cgal'),capsOf(p),p.t);g.case=1;requestAnimationFrame(()=>layout(g))}
  if(push)history.replaceState(null,'','#/'+p.k);
  $('#cclose').focus({preventScroll:true,focusVisible:false})}
-function closeCase(){if(cur<0)return;cur=-1;stepV=null;cs.classList.remove('on');cs.setAttribute('aria-hidden','true');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);if(lastFocus)lastFocus.focus({preventScroll:true})}
+function closeCase(){if(cur<0)return;cur=-1;stepV=null;cs.classList.remove('on');cs.setAttribute('aria-hidden','true');modal();document.title=T0;document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);if(lastFocus)lastFocus.focus({preventScroll:true})}
 $('#cclose').onclick=closeCase;
+$('#clink').onclick=()=>{if(cur<0)return;const u='https://reneefangdesign.github.io/'+PJ[cur].k+'/';if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>toast(u));else toast(u)};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-p]');if(!t)return;e.preventDefault();openCase(+t.dataset.p)});
 
 /* ---------- lightbox ---------- */
 const lb=$('#lb'),li=$('#lbimg'),lst=$('#lbst');let LG=null,LI=0;
 const BIG=(g,it)=>g.spr?'img/s/'+it[0]:(HI.has(it[0])?'img/h/':'img/g/')+it[0];
 const SM=(g,it)=>g.spr?'img/s/t/'+it[0]:'img/g/'+it[0];
-function openLB(g,i){LG=g;LI=i;lb.classList.add('on');
+let lbLast=null;function openLB(g,i){if(!lb.classList.contains('on'))lbLast=document.activeElement;LG=g;LI=i;lb.classList.add('on');modal();
  $('#lbs').innerHTML=g.items.length>1?g.items.map((x,j)=>`<img src="${SM(g,x)}" data-j="${j}" alt="" loading="lazy">`).join(''):'';showLB();$('#lbx').focus({preventScroll:true})}
 function showLB(){const it=LG.items[LI];lst.classList.remove('z');li.style.opacity=.2;li.onload=()=>li.style.opacity=1;li.src=BIG(LG,it);li.alt=it[3]||LG.ctx;
  $('#lbcap').textContent=LG.ctx+(it[3]?' · '+it[3]:'');
  $$('#lbs img').forEach((x,j)=>x.classList.toggle('on',j===LI));const on=$('#lbs img.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 const stepLB=d=>{LI=(LI+d+LG.items.length)%LG.items.length;showLB()};
-const closeLB=()=>{lb.classList.remove('on');lst.classList.remove('z');LG=null};
+const closeLB=()=>{lb.classList.remove('on');lst.classList.remove('z');LG=null;modal();if(lbLast&&lbLast.focus)lbLast.focus({preventScroll:true})};
 $('#lbx').onclick=closeLB;$('#lbp').onclick=()=>stepLB(-1);$('#lbn2').onclick=()=>stepLB(1);
 $('#lbs').addEventListener('click',e=>{const t=e.target.closest('[data-j]');if(t){LI=+t.dataset.j;showLB()}});
 /* click the image to zoom to full size, click again to fit */
@@ -571,13 +611,15 @@ const pal=$('#pal'),pin=$('#pin'),pl=$('#pl');let PI=0,PR=[];
 const ACTS=[
  ...PJ.map(p=>({l:p.t,h:p.cat+' · '+p.yr,s:(p.t+' '+p.cat+' '+p.sub+' '+(p.tags||[]).map(t=>TH[t]).join(' ')).toLowerCase(),f:()=>openCase(p.i)})),
  ...[['Featured work','work'],['Map of connections','map'],['All projects','all'],['Art','art'],['CV and experience','cv'],['Contact','contact']].map(([l,id])=>({l:'Go to '+l,h:'Section',s:l.toLowerCase(),f:()=>{closeCase();document.getElementById(id).scrollIntoView()}})),
+ {l:'Download CV (PDF)',h:'Action',s:'cv resume pdf download',f:()=>window.open('Renee-Fang-CV.pdf','_blank','noopener')},
+ {l:'Open LinkedIn',h:'Action',s:'linkedin profile',f:()=>window.open('https://www.linkedin.com/in/reneefang/','_blank','noopener')},
  {l:'Copy email address',h:'Action',s:'email copy contact',f:()=>{navigator.clipboard&&navigator.clipboard.writeText('reneefang84@outlook.com').then(()=>toast('Email copied'),()=>toast('reneefang84@outlook.com'))}},
  {l:'Switch light / dark',h:'Action',s:'theme dark light mode',f:()=>setTheme(isDark()?'light':'dark')}];
 function renderPal(){const q=pin.value.trim().toLowerCase();PR=q?ACTS.filter(a=>q.split(/\s+/).every(w=>a.s.includes(w)||a.l.toLowerCase().includes(w))):ACTS;PI=Math.min(PI,Math.max(0,PR.length-1));
  pl.innerHTML=PR.map((a,i)=>`<li role="option" data-a="${i}" class="${i===PI?'on':''}" aria-selected="${i===PI}"><span>${esc(a.l)}</span><small>${esc(a.h)}</small></li>`).join('')||'<li><span>No matches</span></li>';
  const on=pl.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})}
-const openPal=()=>{pal.classList.add('on');pin.value='';PI=0;renderPal();pin.focus()};
-const closePal=()=>pal.classList.remove('on');
+let palLast=null;const openPal=()=>{if(!pal.classList.contains('on'))palLast=document.activeElement;pal.classList.add('on');modal();pin.value='';PI=0;renderPal();pin.focus()};
+const closePal=()=>{pal.classList.remove('on');modal();if(palLast&&palLast.focus)palLast.focus({preventScroll:true})};
 const runPal=i=>{const a=PR[i];closePal();if(a)a.f()};
 $('#kbtn').onclick=openPal;
 pin.addEventListener('input',()=>{PI=0;renderPal()});
@@ -593,6 +635,13 @@ addEventListener('keydown',e=>{
  if(lb.classList.contains('on')){if(e.key==='Escape')closeLB();else if(e.key==='ArrowRight')stepLB(1);else if(e.key==='ArrowLeft')stepLB(-1);return}
  if(e.key==='/'&&!/input|textarea/i.test(e.target.tagName)){e.preventDefault();openPal();return}
  if(cur>=0){if(e.key==='Escape')closeCase();else if(e.key==='ArrowRight'&&stepV)stepV(1);else if(e.key==='ArrowLeft'&&stepV)stepV(-1)}});
+
+/* phone menu */
+(()=>{const bar=$('.bar'),mb=$('#mbtn');const set=o=>{bar.classList.toggle('mo',o);mb.setAttribute('aria-expanded',o)};
+ mb.onclick=e=>{e.stopPropagation();set(!bar.classList.contains('mo'))};
+ $('#snav').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',e=>{if(bar.classList.contains('mo')&&!e.target.closest('.bar'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('mo')){set(false);mb.focus()}})})();
 
 /* hash routing */
 const route=()=>{const m=location.hash.match(/^#\/([a-z]+)$/);if(m){const i=PJ.findIndex(p=>p.k===m[1]);if(i>=0)openCase(i,false)}};
@@ -703,7 +752,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintKick);
  const pre=i=>{const o=solve(i);['a','b','c'].forEach(s=>{const im=new Image();im.src=pick(i,s,o[s].w)})};
  const runArc=()=>{arc.style.transition='none';arc.style.strokeDashoffset='100';if(!playing)return;void arc.getBoundingClientRect();arc.style.transition=`stroke-dashoffset ${DUR}ms linear`;arc.style.strokeDashoffset='0'};
  const fill=first=>{const p=P(k),o=solve(k),kk=k;cur=o;
-  ['a','b','c'].forEach((s,ix)=>{const c=cards[s],im=c.querySelector('img'),r=ROLLI[p.k][ix];c.dataset.p=p.i;c.setAttribute('aria-label','Open '+p.t);
+  ['a','b','c'].forEach((s,ix)=>{const c=cards[s],im=c.querySelector('img'),r=ROLLI[p.k][ix];c.dataset.p=p.i;c.setAttribute('aria-label','Open '+p.t+', '+['study','develop','resolve'][ix]);
    const set=()=>{if(kk!==k)return;geo(c,o[s]);im.width=r[1];im.height=r[2];im.onload=()=>c.classList.remove('out');im.src=pick(kk,s,o[s].w);if(im.complete)c.classList.remove('out');if(s==='c'){arcs(o);svg.classList.remove('out')}};
    if(first||still){set()}else{if(!ix)svg.classList.add('out');setTimeout(()=>c.classList.add('out'),ix*90);setTimeout(set,480+ix*90)}});
   ttl.innerHTML=`<b>${p.n}</b>${esc(p.t)} ↗`;ttl.dataset.p=p.i;setTimeout(()=>pre((k+1)%ORDER.length),900)};
