@@ -126,6 +126,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 .pc .t{min-width:0;font:500 clamp(15px,1.4vw,20px)/1.15 var(--mono);letter-spacing:-.03em}
 #bento .pc .t{font-size:clamp(17px,1.8vw,25px)}
 .pc .y{flex:none;font:11px var(--mono);color:var(--mute)}
+.pc .im img{filter:grayscale(1);transition:filter .45s ease}.pc:hover .im img,.pc:focus-visible .im img{filter:none}@media(hover:none){.pc .im img{filter:none}}
 .pc:hover,.pc:focus-visible{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 44px rgba(0,0,0,.12);border-color:var(--mute)}
 .pc:hover .arr{color:var(--acc);transform:translate(2px,-2px)}
 #all{border-bottom:1px solid var(--line);padding:0 var(--pad) clamp(56px,9vw,120px)}
