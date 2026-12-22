@@ -282,7 +282,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
    <p class="prompt"><span id="typed"></span><span class="cur"></span></p>
    <h1>I design, prototype and <em>test</em> physical systems.</h1>
    <p class="hsub">Architectural designer and M.Arch candidate at the University of Toronto, working where architecture meets computational design and design engineering.</p>
-   <div class="cta"><a class="btn p" href="#work">View work ↓</a><a class="btn" href="mailto:reneefang84@outlook.com">Email me</a><a class="btn" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></div>
+   <div class="cta"><a class="btn p" href="#work">View work ↓</a><a class="btn" href="mailto:reneefang84@outlook.com">Email me</a><a class="btn" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (CV)</a></div>
   </div>
   <div id="roll" aria-label="Rolling projects">
    <div id="stage">
@@ -317,7 +317,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
 </section>
 
 <section class="s" id="cv" aria-labelledby="h-cv">
- <div class="sh"><div><span class="k">04 / CV</span><h2 id="h-cv">Experience</h2><p class="lede">Click a row for details.<a class="dl" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">Download CV (PDF) ↓</a></p></div></div>
+ <div class="sh"><div><span class="k">04 / CV</span><h2 id="h-cv">Experience</h2><p class="lede">Click a row for details.<a class="dl" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">Download Curriculum Vitae (CV) ↓</a></p></div></div>
  <div class="tl" id="tl"></div>
  <div class="cols">
   <div><h3>Awards</h3><ul id="aw"></ul></div>
@@ -330,7 +330,7 @@ h2{font:500 clamp(28px,4vw,52px)/1 var(--sans);letter-spacing:-.035em;margin:6px
  <span class="k">05 / Contact</span>
  <h2 id="h-c">Let's build something.<br><a href="mailto:reneefang84@outlook.com">reneefang84@outlook.com</a></h2>
  <p class="lede">Looking for a Summer 2027 internship in design engineering.</p>
- <div class="clinks"><a class="btn" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/reneefang/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+ <div class="clinks"><a class="btn" href="Renee-Fang-CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (CV)</a><a class="btn" href="https://www.linkedin.com/in/reneefang/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </section>
 </main>
 <footer class="foot"><span>© 2026 Renee Fang</span><span>Toronto, ON</span></footer>
@@ -621,7 +621,7 @@ const pal=$('#pal'),pin=$('#pin'),pl=$('#pl');let PI=0,PR=[];
 const ACTS=[
  ...PJ.map(p=>({l:p.t,h:p.cat+' · '+p.yr,s:(p.t+' '+p.cat+' '+p.sub+' '+(p.tags||[]).map(t=>TH[t]).join(' ')).toLowerCase(),f:()=>openCase(p.i)})),
  ...[['Featured work','work'],['Map of connections','map'],['All projects','all'],['Art','art'],['CV and experience','cv'],['Contact','contact']].map(([l,id])=>({l:'Go to '+l,h:'Section',s:l.toLowerCase(),f:()=>{closeCase();document.getElementById(id).scrollIntoView()}})),
- {l:'Download CV (PDF)',h:'Action',s:'cv resume pdf download',f:()=>window.open('Renee-Fang-CV.pdf','_blank','noopener')},
+ {l:'Download Curriculum Vitae (CV)',h:'Action',s:'cv resume pdf download',f:()=>window.open('Renee-Fang-CV.pdf','_blank','noopener')},
  {l:'Open LinkedIn',h:'Action',s:'linkedin profile',f:()=>window.open('https://www.linkedin.com/in/reneefang/','_blank','noopener')},
  {l:'Copy email address',h:'Action',s:'email copy contact',f:()=>{navigator.clipboard&&navigator.clipboard.writeText('reneefang84@outlook.com').then(()=>toast('Email copied'),()=>toast('reneefang84@outlook.com'))}},
  {l:'Switch light / dark',h:'Action',s:'theme dark light mode',f:()=>setTheme(isDark()?'light':'dark')}];
